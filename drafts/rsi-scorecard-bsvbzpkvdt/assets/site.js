@@ -75,6 +75,8 @@
     var d = e.target.closest ? e.target.closest('.sc-dot[data-tip]') : null;
     if (!d) { hideTip(); return; }
     tip.textContent = d.getAttribute('data-tip');
+    tip.style.left = '0px';   // measure at full width, not squeezed by the last position
+    tip.style.top = '0px';
     tip.hidden = false;
     var r = d.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8));
