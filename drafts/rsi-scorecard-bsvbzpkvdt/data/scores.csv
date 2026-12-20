@@ -1,0 +1,9 @@
+﻿ask,title,group,anthropic,openai,deepmind
+1,Internal-model benchmark scores,Capabilities,0.75,0.25,0
+2,Overall expenditure efficiency,Efficiency,0,0,0
+3,Pre-training compute efficiency,Efficiency,0.25,0.25,0
+4,Post-training compute efficiency,Efficiency,0,0,0
+5,Inference compute,Inputs to AI research,0.25,0.75,0
+6,Experimental compute,Inputs to AI research,0,0.25,0
+7,Headcount and compensation,Inputs to AI research,0.75,0,0
+8,How AI generates efficiency gains,Inputs to AI research,0.5,0.5,0.25

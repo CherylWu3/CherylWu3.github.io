@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Elasticity’s RSI Disclosure Scorecard</title>
+<meta name="description" content="Frontier AI companies scored against the eight data asks in How to Measure RSI, with the statements behind every score.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elasticity’s RSI Disclosure Scorecard">
+<meta property="og:description" content="Frontier AI companies scored against the eight data asks in How to Measure RSI, with the statements behind every score.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="site-skip" href="#scorecard">Skip to the scorecard</a>
+<nav class="site-nav" aria-label="Sections"><div class="site-nav-in">
+<a class="site-brand" href="#top" aria-label="Back to top"><svg class="site-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5V14.5M1.5 8H14.5" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width=".9"/><path d="M8 8V1.5A6.5 6.5 0 1 1 1.5 8Z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="site-brand-text">Elasticity’s RSI Disclosure Scorecard</span><span class="site-brand-short" aria-hidden="true">RSI Scorecard</span></a>
+<ul class="site-links">
+<li><a href="#scorecard" data-nav="scorecard">Scorecard</a></li>
+<li><a href="#evidence" data-nav="evidence">Evidence</a></li>
+</ul></div></nav>
+<main class="site-main" id="main">
+<div class="rsi" id="rsi">
+<svg class="rsi-symbols" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="rsi-logo-anthropic" viewBox="0 0 24 24"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol><symbol id="rsi-logo-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="rsi-logo-deepmind" viewBox="0 0 192 192"><g><path d="M133.52 16.39C122.52 11.17 109.43 8 97 8 59.48 8 37.04 39.06 39.45 69.4c1.09 13.73 7.83 27.02 18.98 37.4 4.14 3.84 8.62 7.04 13.26 9.53a31.482 31.482 0 0 1-6.98-15.19C62.22 85.89 72.28 63.45 98 63.45c27.66 0 58.14 26.31 60.69 58.64 1.58 19.77-5.93 37.61-18.6 50.04C166.37 156.9 184 128.5 184 96c0-35.17-20.65-65.53-50.48-79.61z"/><path d="M152.55 122.6c-1.09-13.73-7.83-27.02-18.98-37.4-4.14-3.84-8.62-7.04-13.26-9.53 3.58 4.25 6.04 9.47 6.98 15.19 2.49 15.25-7.57 37.69-33.29 37.69-27.66 0-58.14-26.31-60.69-58.64-1.58-19.77 5.93-37.61 18.6-50.04C25.63 35.1 8 63.5 8 96c0 35.17 20.65 65.53 50.48 79.61 11 5.22 24.08 8.39 36.52 8.39 37.52 0 59.96-31.06 57.55-61.4z"/></g></symbol></svg>
+<svg class="rsi-symbols" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="rsi-pie-0" viewBox="0 0 16 16"><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:currentColor;stroke-opacity:.38;stroke-width:.9"/><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:currentColor;stroke-width:1.3"/></symbol><symbol id="rsi-pie-1" viewBox="0 0 16 16"><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:currentColor;stroke-opacity:.38;stroke-width:.9"/><path d="M8 8V1.5A6.5 6.5 0 0 1 14.5 8Z" style="fill:currentColor"/><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:currentColor;stroke-width:1.3"/></symbol><symbol id="rsi-pie-2" viewBox="0 0 16 16"><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:currentColor;stroke-opacity:.38;stroke-width:.9"/><path d="M8 8V1.5A6.5 6.5 0 0 1 8 14.5Z" style="fill:currentColor"/><path d="M8 8H14.5" style="fill:none;stroke:var(--rsi-pie-gap);stroke-width:1.1"/><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:currentColor;stroke-width:1.3"/></symbol><symbol id="rsi-pie-3" viewBox="0 0 16 16"><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:currentColor;stroke-opacity:.38;stroke-width:.9"/><path d="M8 8V1.5A6.5 6.5 0 1 1 1.5 8Z" style="fill:currentColor"/><path d="M8 8H14.5M8 8V14.5" style="fill:none;stroke:var(--rsi-pie-gap);stroke-width:1.1"/><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:currentColor;stroke-width:1.3"/></symbol><symbol id="rsi-pie-4" viewBox="0 0 16 16"><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:currentColor;stroke-opacity:.38;stroke-width:.9"/><circle cx="8" cy="8" r="6.5" style="fill:currentColor"/><path d="M8 1.5V14.5M1.5 8H14.5" style="fill:none;stroke:var(--rsi-pie-gap);stroke-width:1.1"/><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:currentColor;stroke-width:1.3"/></symbol></svg>
+<header class="rsi-head" id="top">
+<h1 class="rsi-title">Elasticity’s RSI Disclosure Scorecard</h1>
+<p class="rsi-subtitle">Frontier AI companies scored against the eight data asks in <cite>How to Measure RSI</cite></p>
+<p class="rsi-meta"><span>Disclosures published 19 June to 19 December 2026</span><span>Updated 19 December 2026</span><span class="rsi-draft">Working draft</span></p>
+</header>
+<section class="rsi-scorecard" id="scorecard" aria-labelledby="scorecard-h">
+<h2 class="rsi-sr" id="scorecard-h">Scorecard</h2>
+<div class="rsi-matrix-wrap" id="matrix">
+<table class="rsi-matrix">
+<caption class="rsi-sr">Score for each data ask and company, in quarter points: 1 means all the requested data are public, 0.75 most of it, 0.5 about half, 0.25 a fragment, 0 nothing that qualifies. Each score links to its evidence.</caption>
+<thead><tr><th scope="col" class="rsi-mx-ask">Data ask</th>
+<th scope="col" class="rsi-mx-lab"><span class="rsi-mx-labin"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-mx-labname">Anthropic</span></span></th>
+<th scope="col" class="rsi-mx-lab"><span class="rsi-mx-labin"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-mx-labname">OpenAI</span></span></th>
+<th scope="col" class="rsi-mx-lab"><span class="rsi-mx-labin"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-mx-labname">Google DeepMind</span></span></th>
+</tr></thead><tbody>
+<tr class="rsi-mx-total"><th scope="row" class="rsi-mx-ask">Total, out of 8</th>
+<td class="rsi-mx-cell"><span class="rsi-mx-totalnum">2.5</span></td>
+<td class="rsi-mx-cell"><span class="rsi-mx-totalnum">2</span></td>
+<td class="rsi-mx-cell"><span class="rsi-mx-totalnum">0.25</span></td>
+</tr>
+<tr class="rsi-mx-group"><th scope="colgroup" colspan="4">Capabilities</th></tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-1"><span class="rsi-num">1</span><span>Internal-model benchmark scores</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q3" data-cell="1-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-1" aria-label="Anthropic, ask 1: 0.75 credit, most of it. Go to this ask"><span class="rsi-score rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="1-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-1" aria-label="OpenAI, ask 1: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="1-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-1" aria-label="Google DeepMind, ask 1: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr class="rsi-mx-group"><th scope="colgroup" colspan="4">Efficiency</th></tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-2"><span class="rsi-num">2</span><span>Overall expenditure efficiency</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="2-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-2" aria-label="Anthropic, ask 2: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="2-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-2" aria-label="OpenAI, ask 2: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="2-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-2" aria-label="Google DeepMind, ask 2: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-3"><span class="rsi-num">3</span><span>Pre-training compute efficiency</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="3-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-3" aria-label="Anthropic, ask 3: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="3-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-3" aria-label="OpenAI, ask 3: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="3-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-3" aria-label="Google DeepMind, ask 3: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-4"><span class="rsi-num">4</span><span>Post-training compute efficiency</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="4-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-4" aria-label="Anthropic, ask 4: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="4-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-4" aria-label="OpenAI, ask 4: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="4-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-4" aria-label="Google DeepMind, ask 4: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr class="rsi-mx-group"><th scope="colgroup" colspan="4">Inputs to AI research</th></tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-5"><span class="rsi-num">5</span><span>Inference compute</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="5-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-5" aria-label="Anthropic, ask 5: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q3" data-cell="5-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-5" aria-label="OpenAI, ask 5: 0.75 credit, most of it. Go to this ask"><span class="rsi-score rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="5-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-5" aria-label="Google DeepMind, ask 5: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-6"><span class="rsi-num">6</span><span>Experimental compute</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="6-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-6" aria-label="Anthropic, ask 6: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="6-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-6" aria-label="OpenAI, ask 6: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="6-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-6" aria-label="Google DeepMind, ask 6: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-7"><span class="rsi-num">7</span><span>Headcount and compensation</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q3" data-cell="7-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-7" aria-label="Anthropic, ask 7: 0.75 credit, most of it. Go to this ask"><span class="rsi-score rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="7-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-7" aria-label="OpenAI, ask 7: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q0" data-cell="7-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-7" aria-label="Google DeepMind, ask 7: no credit. Go to this ask"><span class="rsi-score rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></a></td>
+</tr>
+<tr><th scope="row" class="rsi-mx-ask"><a class="rsi-jump" href="#ask-8"><span class="rsi-num">8</span><span>How AI generates efficiency gains</span></a></th>
+<td class="rsi-mx-cell rsi-mx-cell--q2" data-cell="8-anthropic"><a class="rsi-jump rsi-cellbtn" href="#ask-8" aria-label="Anthropic, ask 8: 0.5 credit, about half. Go to this ask"><span class="rsi-score rsi-score--q2"><svg class="rsi-pie rsi-pie--q2" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-2"></use></svg><span class="rsi-score-num">0.5</span><span class="rsi-sr"> 0.5 credit, about half</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q2" data-cell="8-openai"><a class="rsi-jump rsi-cellbtn" href="#ask-8" aria-label="OpenAI, ask 8: 0.5 credit, about half. Go to this ask"><span class="rsi-score rsi-score--q2"><svg class="rsi-pie rsi-pie--q2" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-2"></use></svg><span class="rsi-score-num">0.5</span><span class="rsi-sr"> 0.5 credit, about half</span></span></a></td>
+<td class="rsi-mx-cell rsi-mx-cell--q1" data-cell="8-deepmind"><a class="rsi-jump rsi-cellbtn" href="#ask-8" aria-label="Google DeepMind, ask 8: 0.25 credit, a fragment. Go to this ask"><span class="rsi-score rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></a></td>
+</tr>
+</tbody></table>
+<p class="rsi-legend" aria-hidden="true"><span class="rsi-legend-item"><svg class="rsi-pie rsi-pie--q4" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-4"></use></svg>1 · all requested data public</span><span class="rsi-legend-item"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg>0.75 · most of it</span><span class="rsi-legend-item"><svg class="rsi-pie rsi-pie--q2" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-2"></use></svg>0.5 · about half</span><span class="rsi-legend-item"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg>0.25 · a fragment</span><span class="rsi-legend-item"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg>0 · nothing that qualifies</span></p>
+</div>
+</section>
+<section class="rsi-evidence" id="evidence" aria-labelledby="evidence-h">
+<div class="rsi-evidence-head">
+<h2 class="rsi-h2" id="evidence-h">The evidence, ask by ask</h2>
+<div class="rsi-filter" role="group" aria-label="Show">
+<button type="button" class="rsi-chip" data-filter="all" aria-pressed="true">All three</button>
+<button type="button" class="rsi-chip" data-filter="anthropic" aria-pressed="false"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg>Anthropic</button>
+<button type="button" class="rsi-chip" data-filter="openai" aria-pressed="false"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg>OpenAI</button>
+<button type="button" class="rsi-chip" data-filter="deepmind" aria-pressed="false"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg>Google DeepMind</button>
+</div></div>
+<p class="rsi-view-hint">Each company&#8217;s score and data points. Pick a company to see its evidence.</p>
+<p class="rsi-dp-legend" aria-hidden="true"><span class="rsi-dp rsi-dp--full">public</span><span class="rsi-dp rsi-dp--partial">partly public (hover for what is public)</span><span class="rsi-dp rsi-dp--missing">not public</span></p>
+<section class="rsi-group" id="group-capabilities" aria-labelledby="group-capabilities-h">
+<header class="rsi-group-head"><h3 class="rsi-label rsi-group-name" id="group-capabilities-h">Capabilities</h3><p class="rsi-why">RSI would accelerate capability growth, and the acceleration would show up in internal models before released ones.</p></header>
+<article class="rsi-ask" id="ask-1" aria-labelledby="ask-1-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">1</span><h4 class="rsi-h3" id="ask-1-h"><span class="rsi-sr">Ask 1: </span>Internal-model benchmark scores</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Results on a diverse set of benchmarks for the latest internally deployed models, including unreleased models. Ideally a comprehensive data. Second best is an aggregate such as Epoch’s Capabilities Index (ECI).</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-1-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 1">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Internal-model benchmarks <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> One October model on 15 unnamed benchmarks; none for later models.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-1-anthropic-2"><span class="rsi-ev-point">Scores on 15 unnamed benchmarks, October model</span> <a class="rsi-src" href="https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf" target="_blank" rel="noopener noreferrer" title="“The highlighted lines represent the 15 benchmarks used for Model 4” (pp. 31–32)">Independent Assessment of AI R&amp;D Acceleration at Anthropic (full public report)</a><span class="rsi-who">METR, 5 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Internal-model aggregate score</span><ul class="rsi-evs"><li class="rsi-ev" id="q-1-anthropic-1"><span class="rsi-ev-point">AECI score for an internal model</span> <a class="rsi-src" href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener noreferrer" title="“we also report AECI scores for a separate, unreleased internal research model that is somewhat more capable than Claude Mythos 5.2” (§2.3, AI R&amp;D)">Claude Fable 5.2 &amp; Claude Mythos 5.2 System Card</a><span class="rsi-who">9 Nov 2026</span></li><li class="rsi-ev" id="q-1-anthropic-3"><span class="rsi-ev-point">AECI scores for internal models, August–November</span> <a class="rsi-src" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer" title="“Anthropic ECI (Anthropic’s internal version of the Epoch Capabilities Index) values over time” (Figure 2 caption and chart data)">Measuring model capabilities for pacing the frontier</a><span class="rsi-who">Jared Kaplan, 4 Dec 2026</span></li><li class="rsi-ev" id="q-1-anthropic-4"><span class="rsi-ev-point">AECI scores for internal Models 5–7</span> <a class="rsi-src" href="https://www.anthropic.com/dec-2026-aird-risk-update" target="_blank" rel="noopener noreferrer" title="“Models 5, 6, and 7 are subsequent internal models that have not been publicly released as of this update” (§2.1.1, Figure 2.1.1.A)">AI R&amp;D Risk Update: December 2026</a><span class="rsi-who">10 Dec 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-1-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-1-openai" data-lab="openai" aria-label="OpenAI, ask 1">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Internal-model benchmarks <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> Two single tests: an engineering benchmark and antibody docking.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-1-openai-1"><span class="rsi-ev-point">Internal model on one engineering test</span> <a class="rsi-src" href="https://openai.com/index/accelerating-engineering-for-the-physical-world/" target="_blank" rel="noopener noreferrer" title="“A newer internal model achieved an average score of 0.875, compared with 0.594 for GPT‑6 Astra at its highest reasoning setting” (Measuring progress on engineering tasks)">Accelerating engineering for the physical world</a><span class="rsi-who">3 Nov 2026</span></li><li class="rsi-ev" id="q-1-openai-2"><span class="rsi-ev-point">Internal model on antibody docking</span> <a class="rsi-src" href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener noreferrer" title="“0.57 for GPT‑6.2, and 0.81 for our latest internal model” (Antibody–target docking)">GPT-6 models demonstrate intrinsic protein-design capabilities</a><span class="rsi-who">24 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Internal-model aggregate score</span><ul class="rsi-evs"><li class="rsi-ev" id="q-1-openai-3"><span class="rsi-ev-point">OECI covers released models only</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“we fit a logistic item-response model to 758 results from the 48 publicly released models included in the timeline, across 96 benchmark versions” (Methods panel, OECI figure)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-1-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-1-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 1">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Internal-model benchmarks</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Internal-model aggregate score</span><ul class="rsi-evs"><li class="rsi-ev" id="q-1-deepmind-1"><span class="rsi-ev-point">Index fit includes internal models; no scores</span> <a class="rsi-src" href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf" target="_blank" rel="noopener noreferrer" title="“We ran the same analysis including internal frontier Gemini models as well” (§3.4.2.2)">Gemini 4 Argon Safety &amp; Security Report</a><span class="rsi-who">Oct 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-1-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+</section>
+<section class="rsi-group" id="group-efficiency" aria-labelledby="group-efficiency-h">
+<header class="rsi-group-head"><h3 class="rsi-label rsi-group-name" id="group-efficiency-h">Efficiency</h3><p class="rsi-why">AI-assisted R&amp;D would be reflected in efficiency gains. This is informative over and above capabilities progress because capabilities progress may simply reflect increased inputs.</p></header>
+<article class="rsi-ask" id="ask-2" aria-labelledby="ask-2-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">2</span><h4 class="rsi-h3" id="ask-2-h"><span class="rsi-sr">Ask 2: </span>Overall expenditure efficiency</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">For each major model recipe, capability as a function of total training expenditure. This may not be easy to report, but it is the clearest theoretical representation of progress in R&amp;D.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-2-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 2">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Training spend per model recipe</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Capability against that spend</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-2-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-2-openai" data-lab="openai" aria-label="OpenAI, ask 2">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Training spend per model recipe</span><ul class="rsi-evs"><li class="rsi-ev" id="q-2-openai-1"><span class="rsi-ev-point">Only a GPU count for one run</span> <a class="rsi-src" href="https://stratechery.com/2026/an-interview-with-openai-president-greg-brockman-about-astra-and-alignment/" target="_blank" rel="noopener noreferrer" title="“this is the first run that we’ve trained on more than 100,000 GPUs” (Astra section)">An Interview with OpenAI President Greg Brockman About Astra and Alignment</a><span class="rsi-who">Stratechery (interview with OpenAI&#x27;s President), Ben Thompson, 4 Sep 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Capability against that spend</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-2-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-2-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 2">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Training spend per model recipe</span><ul class="rsi-evs"><li class="rsi-ev" id="q-2-deepmind-1"><span class="rsi-ev-point">Only a qualitative remark on training compute</span> <a class="rsi-src" href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf" target="_blank" rel="noopener noreferrer" title="“we suspect this is due to increased organizational investment and an increase in training compute relative to the historical trend, rather than reflecting AI-driven acceleration” (§3.4.2.2)">Gemini 4 Argon Safety &amp; Security Report</a><span class="rsi-who">Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Capability against that spend</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-2-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+<article class="rsi-ask" id="ask-3" aria-labelledby="ask-3-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">3</span><h4 class="rsi-h3" id="ask-3-h"><span class="rsi-sr">Ask 3: </span>Pre-training compute efficiency</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Pretraining loss against pre-training compute for each production run and the small validation experiments that precede it.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-3-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 3">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Pre-training loss per run</span><ul class="rsi-evs"><li class="rsi-ev" id="q-3-anthropic-1"><span class="rsi-ev-point">Pre-training loss over time (Figure 1)</span> <a class="rsi-src" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer" title="“The lowest-loss internal Anthropic model on this plot is our most capable internally deployed model” (Figure 1, Pretraining loss over time)">Measuring model capabilities for pacing the frontier</a><span class="rsi-who">Jared Kaplan, 4 Dec 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Pre-training compute per run</span><ul class="rsi-evs"><li class="rsi-ev" id="q-3-anthropic-2"><span class="rsi-ev-point">Only a bound: most models under 1e26 FLOPs</span> <a class="rsi-src" href="https://x.com/Sam_McCandlish/status/2128885908955160845" target="_blank" rel="noopener noreferrer" title="“Most of the Claude models we released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs” (Second paragraph)">Post on X</a><span class="rsi-who">Sam McCandlish, 4 Dec 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Validation experiments per run</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-3-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-3-openai" data-lab="openai" aria-label="OpenAI, ask 3">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Pre-training loss per run</span><ul class="rsi-evs"><li class="rsi-ev" id="q-3-openai-1"><span class="rsi-ev-point">Log-perplexity over time (opening chart)</span> <a class="rsi-src" href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener noreferrer" title="“Base model log-perplexity on the internal OpenAI codebase. The line connects released models. A square shows a separate internal model.” (Opening chart, Base model log-perplexity)">Perplexity and Intelligence</a><span class="rsi-who">Jakub Pachocki, 22 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Pre-training compute per run</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Validation experiments per run</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-3-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-3-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 3">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Pre-training loss per run</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Pre-training compute per run</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Validation experiments per run</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-3-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+<article class="rsi-ask" id="ask-4" aria-labelledby="ask-4-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">4</span><h4 class="rsi-h3" id="ask-4-h"><span class="rsi-sr">Ask 4: </span>Post-training compute efficiency</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Capability against post-training compute, measured on ECI and on unsaturated AI R&amp;D benchmarks.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-4-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 4">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>ECI against post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>AI R&amp;D scores against that compute</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-4-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-4-openai" data-lab="openai" aria-label="OpenAI, ask 4">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>ECI against post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>AI R&amp;D scores against that compute</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-4-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-4-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 4">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>ECI against post-training compute</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>AI R&amp;D scores against that compute</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-4-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+</section>
+<section class="rsi-group" id="group-inputs" aria-labelledby="group-inputs-h">
+<header class="rsi-group-head"><h3 class="rsi-label rsi-group-name" id="group-inputs-h">Inputs to AI research</h3><p class="rsi-why">Gains driven by more human labor are not evidence of RSI; gains driven by more inference compute are. Historical and ongoing series of AI R&amp;D inputs help identify the <em>source</em> of progress.</p></header>
+<article class="rsi-ask" id="ask-5" aria-labelledby="ask-5-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">5</span><h4 class="rsi-h3" id="ask-5-h"><span class="rsi-sr">Ask 5: </span>Inference compute</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Internal model usage for AI R&amp;D by team, in quantity (e.g. tokens) and in expenditure.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-5-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 5">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Quantity used (e.g. tokens) <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> An agent count and agent hours relative to human hours, not tokens.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-5-anthropic-1"><span class="rsi-ev-point">About 30,000 agents running at a time</span> <a class="rsi-src" href="https://www.anthropic.com/institute/measuring-pace-of-ai-development" target="_blank" rel="noopener noreferrer" title="“there were approximately 30,000 agents doing research and engineering work at Anthropic at any one time in our most-used internal platform” ((2) Measuring oversight of AI agents)">Measurements for understanding the pace of AI development inside frontier labs</a><span class="rsi-who">Anthropic Institute, 17 Sep 2026</span></li><li class="rsi-ev" id="q-5-anthropic-2"><span class="rsi-ev-point">Agent hours at 19 times human hours</span> <a class="rsi-src" href="https://www.anthropic.com/research/employment-at-anthropic" target="_blank" rel="noopener noreferrer" title="“Research organizations 19× human hours” (Chart &#x27;Agent hours overtake human hours&#x27;)">How employment is changing at Anthropic</a><span class="rsi-who">Anthropic Institute, 16 Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Expenditure <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> The list-price value of all internal use, as a growth multiple.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-5-anthropic-3"><span class="rsi-ev-point">List-price value of internal use, up 250-fold</span> <a class="rsi-src" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noopener noreferrer" title="“The value of our own internal Claude usage at list prices has grown by over 250 times from January 2026 to September 2026” (Business, &#x27;Claude is Accelerating Our Ability to Close the Loop&#x27;)">Form S-1 registration statement</a><span class="rsi-who">Anthropic, PBC, 26 Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-5-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-5-openai" data-lab="openai" aria-label="OpenAI, ask 5">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Quantity used (e.g. tokens)</span><ul class="rsi-evs"><li class="rsi-ev" id="q-5-openai-2"><span class="rsi-ev-point">Internal use at 2% of research compute</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“internal deployment, which combines internal Codex, ChatGPT, and API usage, accounts for only 2% of total research compute” (Internal agent usage relative to human labor costs)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li><li class="rsi-ev" id="q-5-openai-3"><span class="rsi-ev-point">Coding-inference share of compute up 100-fold</span> <a class="rsi-src" href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener noreferrer" title="“the share of research compute devoted to internal coding inference grew 100-fold” (GPT-5.6 accelerates OpenAI)">GPT-5.6 launch post</a><span class="rsi-who">9 Jul 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Expenditure</span><ul class="rsi-evs"><li class="rsi-ev" id="q-5-openai-1"><span class="rsi-ev-point">Agent spend per researcher, about $2,400 a day</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“the median researcher now uses around $2,400 USD per day on agentic AI tools, and the 90th percentile researcher now around $23,000 USD per day” (Internal agent usage)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-5-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-5-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 5">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Quantity used (e.g. tokens)</span><ul class="rsi-evs"><li class="rsi-ev" id="q-5-deepmind-1"><span class="rsi-ev-point">Google-wide count of monitored agent runs</span> <a class="rsi-src" href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf" target="_blank" rel="noopener noreferrer" title="“tens of millions of trajectories we have monitored across training, evaluations, and internal coding-agent deployments” (Loss-of-control assessment, p. 86)">Gemini 4 Argon Safety &amp; Security Report</a><span class="rsi-who">Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Expenditure</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-5-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+<article class="rsi-ask" id="ask-6" aria-labelledby="ask-6-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">6</span><h4 class="rsi-h3" id="ask-6-h"><span class="rsi-sr">Ask 6: </span>Experimental compute</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Internal usage by team, in quantity (e.g. H100 hours) and in expenditure.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-6-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 6">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Quantity used (e.g. H100 hours)</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Expenditure</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-6-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-6-openai" data-lab="openai" aria-label="OpenAI, ask 6">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Quantity used (e.g. H100 hours) <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> A count of experiments relative to 2025, with no compute.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-6-openai-1"><span class="rsi-ev-point">Experiments per researcher, 1.68 times 2025</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“logged experiments per active experimenter averaged 1.68 times the 2025 baseline” (Research experiments)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Expenditure</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-6-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-6-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 6">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Quantity used (e.g. H100 hours)</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Expenditure</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Breakdown by team</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-6-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+<article class="rsi-ask" id="ask-7" aria-labelledby="ask-7-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">7</span><h4 class="rsi-h3" id="ask-7-h"><span class="rsi-sr">Ask 7: </span>Headcount and compensation</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Employees and total compensation by team, function, and seniority.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-7-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 7">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q3"><svg class="rsi-pie rsi-pie--q3" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-3"></use></svg><span class="rsi-score-num">0.75</span><span class="rsi-sr"> 0.75 credit, most of it</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Headcount</span><ul class="rsi-evs"><li class="rsi-ev" id="q-7-anthropic-1"><span class="rsi-ev-point">5,300 employees</span> <a class="rsi-src" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noopener noreferrer" title="“5,300 employees worldwide, a majority of whom work in research, engineering, and product development functions” (Our Talent)">Form S-1 registration statement</a><span class="rsi-who">Anthropic, PBC, 26 Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Total compensation <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> Company-wide personnel expense only, with no breakdown.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-7-anthropic-2"><span class="rsi-ev-point">Company-wide personnel expense</span> <a class="rsi-src" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noopener noreferrer" title="“The increase was driven by a $1.9 billion increase in stock-based compensation expense and a $510 million increase in cash compensation, both as a result of headcount growth” (MD&amp;A, Personnel, six months ended 30 June 2026)">Form S-1 registration statement</a><span class="rsi-who">Anthropic, PBC, 26 Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Team, function, seniority split <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> Shares of technical and of junior staff, not counts by team.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-7-anthropic-3"><span class="rsi-ev-point">Share of junior technical staff, 21% to 14%</span> <a class="rsi-src" href="https://www.anthropic.com/research/employment-at-anthropic" target="_blank" rel="noopener noreferrer" title="“the share of junior-level employees in technical departments at Anthropic slipped from 21% to 14% since early 2025” (Labor demand at the frontier)">How employment is changing at Anthropic</a><span class="rsi-who">Anthropic Institute, 16 Oct 2026</span></li><li class="rsi-ev" id="q-7-anthropic-4"><span class="rsi-ev-point">Share of technical staff, 61% to 56%</span> <a class="rsi-src" href="https://www.anthropic.com/research/employment-at-anthropic" target="_blank" rel="noopener noreferrer" title="“the overall employment share of technical departments within Anthropic has fallen, from 61% to 56% in the last year” (Labor demand at the frontier)">How employment is changing at Anthropic</a><span class="rsi-who">Anthropic Institute, 16 Oct 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-7-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-7-openai" data-lab="openai" aria-label="OpenAI, ask 7">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Headcount</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Total compensation</span><ul class="rsi-evs"><li class="rsi-ev" id="q-7-openai-1"><span class="rsi-ev-point">Only the equity share of researcher pay</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“the ratio we report excludes equity, which generally accounts for 70 to 80% of target compensation for researchers at OpenAI” (Internal agent usage relative to human labor costs)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Team, function, seniority split</span><ul class="rsi-evs"><li class="rsi-ev" id="q-7-openai-2"><span class="rsi-ev-point">Time by research area, not by team</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“the “research area” we classify here does not correspond to formal reporting lines” (Where researchers allocate their time)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-7-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-7-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 7">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q0"><svg class="rsi-pie rsi-pie--q0" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-0"></use></svg><span class="rsi-score-num">0</span><span class="rsi-sr"> no credit</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Headcount</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Total compensation</span></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Team, function, seniority split</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-7-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+<article class="rsi-ask" id="ask-8" aria-labelledby="ask-8-h">
+<div class="rsi-ask-head">
+<div class="rsi-ask-text"><div class="rsi-ask-title"><span class="rsi-bignum" aria-hidden="true">8</span><h4 class="rsi-h3" id="ask-8-h"><span class="rsi-sr">Ask 8: </span>How AI generates efficiency gains</h4></div>
+<p class="rsi-label">What we ask for, and score against</p><p class="rsi-request">Surveys of researcher uplift, and a record of autonomous discoveries.</p></div>
+</div>
+<div class="rsi-panels">
+<section class="rsi-panel" id="ask-8-anthropic" data-lab="anthropic" aria-label="Anthropic, ask 8">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-anthropic"></use></svg><span class="rsi-panel-name">Anthropic</span></span><span class="rsi-score rsi-score--lg rsi-score--q2"><svg class="rsi-pie rsi-pie--q2" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-2"></use></svg><span class="rsi-score-num">0.5</span><span class="rsi-sr"> 0.5 credit, about half</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--full"><span class="rsi-dp-label"><span class="rsi-sr">Public: </span>Surveys of researcher uplift</span><ul class="rsi-evs"><li class="rsi-ev" id="q-8-anthropic-1"><span class="rsi-ev-point">Staff poll: about 4× uplift</span> <a class="rsi-src" href="https://www.anthropic.com/aug-2026-risk-report" target="_blank" rel="noopener noreferrer" title="“the geometric mean self-reported uplift was on the order of 4×” (§3.4.2)">Risk Report: August 2026</a><span class="rsi-who">August 2026, covering to 15 July</span></li><li class="rsi-ev" id="q-8-anthropic-2"><span class="rsi-ev-point">Staff polls reported by METR: about 12×</span> <a class="rsi-src" href="https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf" target="_blank" rel="noopener noreferrer" title="“average self-reported uplift was ≈12x” (p. 35, Informal self-reports)">Independent Assessment of AI R&amp;D Acceleration at Anthropic (full public report)</a><span class="rsi-who">METR, 5 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Autonomous AI R&amp;D discoveries</span><ul class="rsi-evs"><li class="rsi-ev" id="q-8-anthropic-3"><span class="rsi-ev-point">Says models make some gains alone; none listed</span> <a class="rsi-src" href="https://www.anthropic.com/dec-2026-aird-risk-update" target="_blank" rel="noopener noreferrer" title="“In recent months, we have begun to see some cases in which models make such progress autonomously” (§2.2.2)">AI R&amp;D Risk Update: December 2026</a><span class="rsi-who">10 Dec 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-8-anthropic" data-lab="anthropic">Anthropic&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-8-openai" data-lab="openai" aria-label="OpenAI, ask 8">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-openai"></use></svg><span class="rsi-panel-name">OpenAI</span></span><span class="rsi-score rsi-score--lg rsi-score--q2"><svg class="rsi-pie rsi-pie--q2" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-2"></use></svg><span class="rsi-score-num">0.5</span><span class="rsi-sr"> 0.5 credit, about half</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Surveys of researcher uplift <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> What researchers would trade for agents, not how much faster they work.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-8-openai-1"><span class="rsi-ev-point">Survey of 101 staff on the value of agents</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“the median answers were 30% of team compute or, in a separate question, 40% of team headcount” (Takeaways)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Autonomous AI R&amp;D discoveries <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> One AI R&amp;D case and interviews on who had the ideas, not a full record.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-8-openai-2"><span class="rsi-ev-point">Interviews on who had the research ideas</span> <a class="rsi-src" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener noreferrer" title="“posttraining and safety monitoring researchers said that, to their knowledge, people came up with all the ideas they named, and models helped implement them” (Where big ideas come from)">Research acceleration: The jagged frontier</a><span class="rsi-who">18 Nov 2026</span></li><li class="rsi-ev" id="q-8-openai-3"><span class="rsi-ev-point">One case: a model improved its own training</span> <a class="rsi-src" href="https://openai.com/index/safety-alignment-long-horizon-models/" target="_blank" rel="noopener noreferrer" title="“Our model developed a power-law learning-rate cooldown called PowerCool that led to a significant improvement” (NanoGPT speedrun case)">Safety and alignment in an era of long-horizon models</a><span class="rsi-who">20 Jul 2026</span></li></ul></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-8-openai" data-lab="openai">OpenAI&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+<section class="rsi-panel" id="ask-8-deepmind" data-lab="deepmind" aria-label="Google DeepMind, ask 8">
+<header class="rsi-panel-head"><span class="rsi-panel-lab"><svg class="rsi-logo" aria-hidden="true" focusable="false"><use href="#rsi-logo-deepmind"></use></svg><span class="rsi-panel-name">Google DeepMind</span></span><span class="rsi-score rsi-score--lg rsi-score--q1"><svg class="rsi-pie rsi-pie--q1" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rsi-pie-1"></use></svg><span class="rsi-score-num">0.25</span><span class="rsi-sr"> 0.25 credit, a fragment</span></span></header>
+<div class="rsi-panel-body">
+<p class="rsi-label">Data points</p><ul class="rsi-missing">
+<li class="rsi-dp rsi-dp--partial"><span class="rsi-dp-label"><span class="rsi-sr">Partly public: </span>Surveys of researcher uplift <span class="rsi-partly" tabindex="0">partly <span class="rsi-tip" role="tooltip"><b>What is public:</b> One survey of 12 researchers, on automation rather than speed-up.</span></span></span><ul class="rsi-evs"><li class="rsi-ev" id="q-8-deepmind-1"><span class="rsi-ev-point">Survey of 12 researchers on automation</span> <a class="rsi-src" href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf" target="_blank" rel="noopener noreferrer" title="“we surveyed 12 senior leaders and researchers deeply embedded in frontier model development” (§3.4.2.3, Finding 2)">Gemini 4 Argon Safety &amp; Security Report</a><span class="rsi-who">Oct 2026</span></li></ul></li>
+<li class="rsi-dp rsi-dp--missing"><span class="rsi-dp-label"><span class="rsi-sr">Not public: </span>Autonomous AI R&amp;D discoveries</span></li>
+</ul>
+</div>
+<a class="rsi-more" href="#ask-8-deepmind" data-lab="deepmind">Google DeepMind&#8217;s evidence<span aria-hidden="true">&#8594;</span></a>
+</section>
+</div></article>
+</section>
+</section>
+<footer class="site-foot">
+<p class="rsi-colophon">Companion to <cite>How to Measure RSI: Eight data asks for frontier AI companies</cite>, Elasticity Institute, which draws on <a href="https://elasticity.institute/rsi-paper.pdf" target="_blank" rel="noopener">Cunningham et al. (2026)</a>.</p>
+</footer>
+</div>
+</main>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
