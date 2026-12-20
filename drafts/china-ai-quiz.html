@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light;
   --bg:#fafaf8;--text:#3a3a3a;--ink:#1a2744;--link:#2b5797;--accent:#4a7ab5;
-  --mute:#6f6f6f;--rule:#e0ddd6;--panel:#ffffff;--track:#ebe8e1;--wash:#c8d5e8;
+  --mute:#6f6f6f;--rule:#e0ddd6;--panel:#ffffff;--track:#ebe8e1;
   --us:#2B5797;--cn:#B04040;--gold:#C9973B}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -26,16 +26,17 @@ a{color:var(--link);text-underline-offset:.18em}
 .navl a{font-size:.95rem;font-weight:600;color:#555;letter-spacing:.02em;text-decoration:none}
 .navl a:hover,.brand:hover{color:var(--link)}
 @media(max-width:760px){.navl{display:none}}
-header{border-bottom:1px solid var(--rule)}
+header{background:linear-gradient(135deg,#1a2744 0%,#2b5797 100%);color:#fff}
+header h1{color:#fff}
 h1,h2{font-family:Lora,Georgia,serif;color:var(--ink)}
 h1{font-size:clamp(32px,4.6vw,46px);line-height:1.2;font-weight:600;margin:0 0 12px}
-.lede{font-size:18px;margin:0}
-.score{font-size:15px;margin:6px 0 0;color:var(--mute)}
-.by{font-size:15px;margin:12px 0 0;color:var(--mute)}
+.lede{font-size:18px;margin:0;color:rgba(255,255,255,.92)}
+.score{font-size:15px;margin:6px 0 0;color:rgba(255,255,255,.8)}
+.by{font-size:15px;margin:12px 0 0;color:rgba(255,255,255,.8)}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.steps li{font-size:14px;padding:3px 12px;border-radius:99px;border:1px solid var(--rule);background:#fff;color:var(--mute)}
-.steps li.done{border-color:var(--wash);color:var(--link)}
-.steps li.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.steps li{font-size:14px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
+.steps li.done{border-color:rgba(255,255,255,.75);color:#fff}
+.steps li.on{background:#fff;border-color:#fff;color:var(--ink);font-weight:600}
 footer{background:var(--ink);color:#c8d1e0;text-align:center;padding:2rem 16px}
 footer a{color:#a0b4d0;font-size:.85rem;font-weight:600;text-decoration:none;margin:0 14px}
 footer a:hover{color:#fff}
