@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China AI lab quiz</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic. A five-question quiz by Zilan Qian and Cheryl Wu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How big are China’s AI startups?">
+<meta property="og:description" content="Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic. A five-question quiz by Zilan Qian and Cheryl Wu.">
+<meta property="og:url" content="https://cherylwu3.github.io/drafts/china-ai-quiz.html">
+<meta property="og:image" content="https://cherylwu3.github.io/drafts/china-ai-quiz-card.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="How big are China’s AI startups? A quiz by Zilan Qian and Cheryl Wu.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -80,6 +90,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .dsrc p{margin:0 0 4px}
 .dsrc .lab{margin-bottom:6px}
 .dsrc b{color:var(--ink);font-weight:600}
+.who{margin:0 0 26px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button.opt{font-size:15px;font-weight:500;min-height:40px;padding:6px 16px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+button.opt:hover{background:var(--track)}
+button.opt[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.thx{font-size:15px;color:var(--mute);margin:8px 0 0;min-height:1.5em}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+a.btn{display:inline-flex;align-items:center;font-size:17px;font-weight:600;min-height:48px;padding:10px 24px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:background .2s}
+a.btn:hover{background:var(--link);color:#fff}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+button.ghost:hover{background:var(--track)}
 .more summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15px;padding:6px 0;min-height:32px}
 .more[open] summary{margin-bottom:6px}
 .res{grid-column:1/-1;max-width:900px}
@@ -109,6 +130,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <h1>How big are China’s AI startups?</h1>
     <p class="lede">Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic.</p>
     <p class="score">Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
+    <p class="score" id="rec" hidden>We record your guesses anonymously.</p>
     <p class="by">By Zilan Qian and Cheryl Wu</p>
     <ol class="steps" id="steps"><li>Headcount</li><li>Compute</li><li>Pay</li><li>Revenue</li><li>Funding</li></ol>
   </div>
@@ -205,6 +227,22 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TPL=$('stage').innerHTML;
 let i=0,x=1,res=[];
 
+// Anonymous results go to a Google Form whose responses fill a Sheet. Nothing is sent while action is empty.
+// entries, in the form's question order: play ID, score, the five guesses (as entered on the slider), where they work.
+const FORM={action:'',entries:[]};
+const SECTORS=['Government','Think tank','University','AI company','None of these'];
+const SID=Math.random().toString(36).slice(2,10);
+let play=0,sector='';
+if(FORM.action)$('rec').hidden=false;
+function send(tot){
+  if(!FORM.action)return;
+  const v=[SID+'-'+play,tot,...res.map(o=>o.g),sector],d=new URLSearchParams();
+  FORM.entries.forEach((e,k)=>d.append(e,v[k]));
+  fetch(FORM.action,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(()=>{});
+}
+// Share text: swap in X handles once known, e.g. '@zilan and @cherylwoooo'.
+const BY='Zilan Qian and Cheryl Wu';
+
 const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}</small>`:''}</div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}</div><div class="val">${v}</div></div>`;
 const bar=(c,w)=>{const b=document.querySelector(`.bar.${c}`);if(b)b.style.width=w+'%'};
 const val=(c,t)=>{document.querySelector(`.row.${c} .val`).textContent=t};
@@ -251,7 +289,7 @@ function reveal(){
   const q=Q[i],ra=q.us.v/q.cn.v,rg=ratio(q,x);
   const e=Math.abs(Math.log10(rg/ra)),pts=Math.round(100*Math.max(0,1-e)),f=Math.pow(10,e);
   const verdict=f<1.25?'Spot on':`Your gap: ${X(f)} too ${rg<ra?'small':'large'}`;
-  res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts});
+  res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
   $('chart').className='chart';
   $('dsrc').innerHTML='<p class="lab">Where the data come from</p>'+q.ds.map(([f,h])=>`<p><b>${f}</b> · ${h}</p>`).join('');
@@ -259,7 +297,8 @@ function reveal(){
   val('us',q.us.l);val('cn',q.cn.l);
   val('gs',q.k==='v'?F[q.f].s(x):'≈'+F[q.f].s(q.us.v/rg));
   const w=100/(ra*S);
-  reduce?bar('cn',w):requestAnimationFrame(()=>requestAnimationFrame(()=>bar('cn',w)));
+  const cb=document.querySelector('.bar.cn'),grow=()=>{cb.style.width=w+'%'};
+  reduce?grow():requestAnimationFrame(()=>requestAnimationFrame(grow));
   $('panel').innerHTML=`<p class="lab">Answer</p><p class="big">${q.ans}</p><p class="sub">${q.line}</p>
     <p class="verdict"><span>${verdict}</span><span class="pts">+${pts} pts</span></p>
     <details class="more"><summary>Notes</summary><p class="note">${q.note}</p></details>
@@ -280,10 +319,14 @@ function results(){
   const AL=res.some(o=>o.rg<1)?0.3:1,AH=1000;
   const L=Math.log(AL),H=Math.log(AH),pos=r=>(Math.log(Math.min(AH,Math.max(AL,r)))-L)/(H-L)*100;
   const T=[1,3,10,30,100,300,1000];
+  // Share text: score plus one square per question (green 80+ points, yellow 40–79, red below 40); no answers given away.
+  const pct=Math.round(100*tot/(res.length*100));
+  const msg=`I scored ${tot}/${res.length*100} (${pct}%) on “How big are China’s AI startups?”, a quiz by ${BY}\n${res.map(o=>o.pts>=80?'🟩':o.pts>=40?'🟨':'🟥').join('')}\n${location.origin+location.pathname}`;
+  const xurl='https://x.com/intent/tweet?text='+encodeURIComponent(msg);
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
   $('stage').innerHTML=`<div class="res">
     <p class="kick">Results</p>
-    <h2>You scored ${tot}/${res.length*100} (${Math.round(100*tot/(res.length*100))}%)</h2>
+    <h2>You scored ${tot}/${res.length*100} (${pct}%)</h2>
     <p class="sub">${bias}</p>
     <p class="cap">How many times larger the US figure is (log scale):<span class="k a"></span>answer<span class="k g"></span>your guess</p>
     <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${X(o.rg)} · answer ${X(o.ad)}</small></div>
@@ -291,9 +334,25 @@ function results(){
       <div class="pt">${o.pts}</div></div>`).join('')}
       <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
     </div>
-    <button id="again">Play again</button></div>`;
+    ${FORM.action?`<div class="who"><p class="lab" id="wlab">Optional and anonymous: where do you work?</p>
+      <div class="opts" role="group" aria-labelledby="wlab">${SECTORS.map(s=>`<button class="opt" aria-pressed="false">${s}</button>`).join('')}</div>
+      <p class="thx" id="thx" aria-live="polite"></p></div>`:''}
+    <div class="acts"><a class="btn" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="ghost" id="copy">Copy result</button><button class="ghost" id="again">Play again</button></div></div>`;
   $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;show();top()};
-  $('again').focus({preventScroll:true});
+  $('copy').onclick=()=>copy(msg);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    sector=b.textContent;send(tot);$('thx').textContent='Thanks!';
+  });
+  play++;sector='';send(tot);
+  $('tw').focus({preventScroll:true});
+}
+
+function copy(t){
+  const done=()=>{$('copy').textContent='Copied';setTimeout(()=>{const c=$('copy');if(c)c.textContent='Copy result'},2000)};
+  const old=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');done()}catch(e){}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old();
 }
 
 function top(){
