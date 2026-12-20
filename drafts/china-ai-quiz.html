@@ -145,13 +145,13 @@ const Q=[
    ds:[['OpenAI','<a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">Center for Technology &amp; Statecraft</a> (Dec 2026), Table D1'],['DeepSeek','Same study, Table C1']]},
 
   {t:'Pay',k:'v',f:'usd',u:'a year',cap:'Staff cost per employee, per year',
-   h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay (excluding Anthropic’s IPO-booked stock)',
-   us:{n:'Anthropic',s:'year to Sep 2026',v:1562715,l:'$1.56M'},
+   h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay, as a cost to the company',
+   us:{n:'Anthropic',s:'year to Sep 2026',v:3624398,l:'$3.62M'},
    cn:{n:'Z.ai',s:'year to Jun 2026',v:195085,l:'$195k'},
    rel:r=>r>=1?`That’s 1/${sig(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
    eq:'Same as Anthropic.',
-   ans:'~$195k',line:'Anthropic’s is about 8× that.',
-   note:'Both figures are the employer’s total staff cost per employee, including the accounting cost of stock grants, not take-home pay, averaged over 12 months from company filings. Z.ai’s is converted at market exchange rates, with no purchasing-power adjustment. Counting the stock grants whose cost Anthropic booked only when it went public, its figure is about $3.6 million, about 19 times Z.ai’s; that is probably the fairer comparison, because Z.ai’s accounting spreads such costs over time. Both include non-research staff.',
+   ans:'~$195k',line:'Anthropic’s is about 19× that.',
+   note:'Both figures are the employer’s total staff cost per employee over 12 months, from company filings, with stock grants at their accounting cost (not take-home pay). Anthropic’s includes about $7.5 billion of stock grants whose cost it could book only when it went public; without them it is $1.56 million, about 8 times Z.ai’s. Z.ai reports under rules that generally spread such costs over time, so including them is probably the closer comparison; Anthropic’s figure is slightly understated because a small part of that cost is left out. Z.ai’s is converted at market exchange rates, with no purchasing-power adjustment. Both include non-research staff.',
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['Z.ai','<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf" target="_blank" rel="noopener">2025 annual report</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf" target="_blank" rel="noopener">2026 interim report</a> (Hong Kong Stock Exchange)']]},
 
   {t:'Revenue',k:'v',f:'usd',u:'a year',cap:'Annualized revenue',
@@ -269,7 +269,7 @@ function results(){
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
   $('stage').innerHTML=`<div class="res">
     <p class="kick">Results</p>
-    <h2>You scored ${tot} out of ${res.length*100}.</h2>
+    <h2>You scored ${tot}/${res.length*100} (${Math.round(100*tot/(res.length*100))}%)</h2>
     <p class="sub">${bias}</p>
     <p class="cap">How many times larger the US figure is (log scale):<span class="k a"></span>answer<span class="k g"></span>your guess</p>
     <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${X(o.rg)} · answer ${X(o.ad)}</small></div>
