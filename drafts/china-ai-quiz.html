@@ -240,8 +240,6 @@ function send(tot){
   FORM.entries.forEach((e,k)=>d.append(e,v[k]));
   fetch(FORM.action,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(()=>{});
 }
-// Share text: swap in X handles once known, e.g. '@zilan and @cherylwoooo'.
-const BY='Zilan Qian and Cheryl Wu';
 
 const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}</small>`:''}</div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}</div><div class="val">${v}</div></div>`;
 const bar=(c,w)=>{const b=document.querySelector(`.bar.${c}`);if(b)b.style.width=w+'%'};
@@ -321,7 +319,7 @@ function results(){
   const T=[1,3,10,30,100,300,1000];
   // Share text: score plus one square per question (green 80+ points, yellow 40–79, red below 40); no answers given away.
   const pct=Math.round(100*tot/(res.length*100));
-  const msg=`I scored ${tot}/${res.length*100} (${pct}%) on “How big are China’s AI startups?”, a quiz by ${BY}\n${res.map(o=>o.pts>=80?'🟩':o.pts>=40?'🟨':'🟥').join('')}\n${location.origin+location.pathname}`;
+  const msg=`Here’s a game on Chinese RSI. I scored ${tot}/${res.length*100} (${pct}%)\n${res.map(o=>o.pts>=80?'🟩':o.pts>=40?'🟨':'🟥').join('')}\n${location.origin+location.pathname}`;
   const xurl='https://x.com/intent/tweet?text='+encodeURIComponent(msg);
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
   $('stage').innerHTML=`<div class="res">
