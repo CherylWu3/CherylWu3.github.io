@@ -90,6 +90,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:520px){.drow{grid-template-columns:minmax(0,1fr) 2.6em}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px}
 footer p{margin:0 0 4px}
+.dh{font-size:22px;color:var(--ink);margin:0 0 14px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.ds{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink)}
+.ds th,.ds td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule)}
+.ds thead th{font-weight:700;color:var(--mute)}
+.ds td:first-child{font-weight:700;white-space:nowrap}
+.ds td:nth-child(2){width:25%}
+.ds td:last-child{color:var(--mute);width:12%}
+.ds tr.grp th{padding-top:16px;font-size:15px;border-bottom:2px solid var(--ink)}
+.ds a{color:inherit}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;white-space:normal!important;width:auto!important}.stack tr.grp th{display:block}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
@@ -118,7 +129,27 @@ footer p{margin:0 0 4px}
 
 <footer class="band">
   <div class="wrap">
-    <p>Figures from mid to late 2026: company filings, press reports, a Center for Technology &amp; Statecraft study and one estimate of our own.</p>
+    <h2 class="dh">Where the numbers come from</h2>
+    <div class="tw"><table class="stack ds">
+<thead><tr><th scope="col">Company</th><th scope="col">Figure</th><th scope="col">Source</th><th scope="col">Type</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="4" scope="colgroup">Headcount</th></tr>
+<tr><td data-l="Company">OpenAI</td><td data-l="Figure">~8,000: hiring target for end-2026 (about 4,500 staff in March 2026)</td><td data-l="Source">Financial Times, reported by <a href="https://www.cnbc.com/2026/03/21/openai-to-nearly-double-workforce-to-8000-by-end-2026-ft-reports.html" target="_blank" rel="noopener">CNBC</a> (21 Mar 2026)</td><td data-l="Type">Press report, anonymous sources</td></tr>
+<tr><td data-l="Company">DeepSeek</td><td data-l="Figure">~400, September 2026</td><td data-l="Source">Based on at least 317 people named on its V4 technical report (<a href="https://news.caijingmobile.com/article/detail/568316" target="_blank" rel="noopener">Caijing</a>, Apr 2026) and about 150 job openings (<a href="https://finance.sina.com.cn/jjxw/2026-09-08/doc-inirauia9588868.shtml" target="_blank" rel="noopener">Sina Finance</a>, 8 Sep 2026)</td><td data-l="Type">Our estimate</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">Compute</th></tr>
+<tr><td data-l="Company">Anthropic</td><td data-l="Figure">1.8 million B300 equivalents, projected for end-2026</td><td data-l="Source">Pilz and Khan, <a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">“A US-China Net Assessment in AI Compute”</a>, Center for Technology &amp; Statecraft (Dec 2026)</td><td data-l="Type">Research estimate</td></tr>
+<tr><td data-l="Company">DeepSeek</td><td data-l="Figure">35,000 B300 equivalents, projected for end-2026</td><td data-l="Source">Same study</td><td data-l="Type">Research estimate</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">Pay</th></tr>
+<tr><td data-l="Company">Anthropic</td><td data-l="Figure">$1.56 million per employee, Oct 2025 to Sep 2026</td><td data-l="Source"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026): recorded personnel expense divided by average headcount</td><td data-l="Type">Company filing</td></tr>
+<tr><td data-l="Company">Z.ai</td><td data-l="Figure">$195,000 per employee, Jul 2025 to Jun 2026</td><td data-l="Source"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf" target="_blank" rel="noopener">2025 annual report</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf" target="_blank" rel="noopener">2026 interim report</a> (Hong Kong Stock Exchange): total staff remuneration divided by average headcount</td><td data-l="Type">Company filing</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">Revenue</th></tr>
+<tr><td data-l="Company">OpenAI</td><td data-l="Figure">~$50 billion annualized, early Oct 2026</td><td data-l="Source">Financial Times, reported by <a href="https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says" target="_blank" rel="noopener">Bloomberg</a> (8 Oct 2026)</td><td data-l="Type">Press report, anonymous sources</td></tr>
+<tr><td data-l="Company">Moonshot AI</td><td data-l="Figure">~$1 billion annualized, Aug 2026</td><td data-l="Source"><a href="https://www.bloomberg.com/news/articles/2026-09-11/china-ai-star-moonshot-eyes-2-billion-annualized-sales-in-2026" target="_blank" rel="noopener">Bloomberg</a> (11 Sep 2026)</td><td data-l="Type">Press report, anonymous sources</td></tr>
+<tr class="grp"><th colspan="4" scope="colgroup">Funding</th></tr>
+<tr><td data-l="Company">Anthropic</td><td data-l="Figure">~$259 billion, to Nov 2026</td><td data-l="Source"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> and <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm" target="_blank" rel="noopener">Form 8-K</a> (SEC filings, Nov 2026): $141.1 billion raised before the IPO, $91.6 billion from the IPO and a $26.0 billion private placement</td><td data-l="Type">Company filings</td></tr>
+<tr><td data-l="Company">Z.ai</td><td data-l="Figure">At least $10.9 billion, to Sep 2026</td><td data-l="Source"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf" target="_blank" rel="noopener">Prospectus</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf" target="_blank" rel="noopener">IPO allotment results</a> and share-sale announcements (<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900035.pdf" target="_blank" rel="noopener">July</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf" target="_blank" rel="noopener">September</a>, including the bond) on the Hong Kong Stock Exchange: over RMB 8.36 billion in pre-IPO rounds, HK$5.0 billion from the IPO, HK$47.1 billion from two share sales and a $3.0 billion convertible bond</td><td data-l="Type">Company filings</td></tr>
+</tbody></table></div>
+    <p>Currency: renminbi converted at European Central Bank average rates for each period (the 2025 average for Z.ai’s pre-IPO rounds); Hong Kong dollars at 7.8 per US dollar.</p>
     <p>Big-tech AI teams such as ByteDance’s and Alibaba’s are not included.</p>
     <p>Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
   </div>
