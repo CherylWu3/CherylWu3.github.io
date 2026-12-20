@@ -66,7 +66,9 @@ h2{font-size:clamp(19px,1.85vw,25px);line-height:1.3;font-weight:600;margin:0 0 
 .u{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:18px;font-weight:400;color:var(--mute);margin-left:4px}
 .sub{margin:0 0 18px}
 input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--link);cursor:pointer}
-.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:-2px 0 22px}
+.sc{position:relative;height:30px;margin:-4px 8px 22px}
+.sc i{position:absolute;top:0;width:1px;height:7px;background:var(--mute)}
+.sc span{position:absolute;top:8px;left:0;font-style:normal;transform:translateX(-50%);font-size:14px;color:var(--mute);white-space:nowrap}
 button{font:inherit;font-size:17px;font-weight:600;min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;transition:background .2s}
 button:hover{background:var(--link)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -183,7 +185,7 @@ const Q=[
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> and <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm" target="_blank" rel="noopener">Form 8-K</a> (SEC filings, Nov 2026)'],['Z.ai','Hong Kong filings: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf" target="_blank" rel="noopener">prospectus</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf" target="_blank" rel="noopener">IPO</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900035.pdf" target="_blank" rel="noopener">July</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf" target="_blank" rel="noopener">Sep</a> share sales']]}
 ];
 
-const N=300, LO=0.5, HI=300;
+const N=300;
 const $=id=>document.getElementById(id);
 const sig=x=>+x.toPrecision(2);
 const X=r=>sig(r)+'×';
@@ -194,9 +196,11 @@ const F={
        l:v=>{v=sig(v);return v>=1e9?'$'+sig(v/1e9)+' billion':v>=1e6?'$'+sig(v/1e6)+' million':'$'+v.toLocaleString('en-US')}},
   b300:{s:v=>{v=sig(v);return v>=1e6?sig(v/1e6)+'M':v>=1e3?sig(v/1e3)+'k':num(v)}}
 };
-const range=q=>q.k==='r'?[LO,HI]:[q.us.v/HI,q.us.v/LO];
+// Slider spans three powers of ten: 1× to 1,000× for ratio questions; for value questions, up to the next power of ten above the US figure.
+const range=q=>{if(q.k==='r')return[1,1000];const hi=Math.pow(10,Math.ceil(Math.log10(q.us.v)));return[hi/1000,hi]};
 const ratio=(q,x)=>q.k==='r'?x:q.us.v/x;
-const ends=(q,v)=>q.k==='r'?X(v):F[q.f].s(v);
+const tl=(q,v)=>q.k==='r'?v.toLocaleString('en-US')+'×':F[q.f].s(v);
+const scale=(q,lo,hi)=>[1,10,100,1000].map(m=>{const t=lo*m,p=100*Math.log(m)/Math.log(hi/lo);return`<i style="left:${p}%"><span>${tl(q,t)}</span></i>`}).join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TPL=$('stage').innerHTML;
 let i=0,x=1,res=[];
@@ -222,7 +226,7 @@ function show(){
   c.innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','');
   $('panel').innerHTML=`<p class="lab" id="glab">Your guess</p><p class="big" id="out"></p><p class="sub" id="rel"></p>
     <input type="range" id="guess" min="0" max="${N}" step="1" aria-labelledby="glab">
-    <div class="ends"><span>${ends(q,lo)}</span><span>${ends(q,hi)}</span></div>
+    <div class="sc" aria-hidden="true">${scale(q,lo,hi)}</div>
     <button id="lock">Lock in my guess</button>`;
   x=q.k==='r'?1:q.us.v;
   const s=$('guess');
@@ -239,7 +243,7 @@ function upd(){
   bar('gs',100/(r*S));
   $('out').innerHTML=q.k==='r'?X(x):F[q.f].s(x)+` <span class="u">${q.u}</span>`;
   $('rel').textContent=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
-  val('gs',q.k==='v'?F[q.f].s(x):r>=1?'1/'+sig(r):X(1/r));
+  val('gs',q.k==='v'?F[q.f].s(x):sig(r)===1?'Equal':r>1?'1/'+sig(r):X(1/r));
   $('guess').setAttribute('aria-valuetext',$('out').textContent);
 }
 
@@ -272,8 +276,10 @@ function results(){
   const bias=b<0.8?`On average, your guessed gaps were about ${X(1/b)} too small.`
             :b>1.25?`On average, your guessed gaps were about ${X(b)} too large.`
             :'On average, your guesses were close.';
-  const L=Math.log(LO),H=Math.log(HI),pos=r=>(Math.log(Math.min(HI,Math.max(LO,r)))-L)/(H-L)*100;
-  const T=[1,3,10,30,100,300];
+  // Axis starts at Equal; it extends left only if a guess put the Chinese firm above the US one (possible on value questions).
+  const AL=res.some(o=>o.rg<1)?0.3:1,AH=1000;
+  const L=Math.log(AL),H=Math.log(AH),pos=r=>(Math.log(Math.min(AH,Math.max(AL,r)))-L)/(H-L)*100;
+  const T=[1,3,10,30,100,300,1000];
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
   $('stage').innerHTML=`<div class="res">
     <p class="kick">Results</p>
@@ -283,7 +289,7 @@ function results(){
     <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${X(o.rg)} · answer ${X(o.ad)}</small></div>
       <div class="axis">${ticks}<i class="seg" style="left:${Math.min(pos(o.rg),pos(o.ra))}%;width:${Math.abs(pos(o.rg)-pos(o.ra))}%"></i><i class="m a" style="left:${pos(o.ra)}%"></i><i class="m g" style="left:${pos(o.rg)}%"></i></div>
       <div class="pt">${o.pts}</div></div>`).join('')}
-      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span style="left:${pos(t)}%">${t===1?'Equal':t+'×'}</span>`).join('')}</div><div></div></div>
+      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
     </div>
     <button id="again">Play again</button></div>`;
   $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;show();top()};
