@@ -21,5 +21,5 @@
 7-openai,7,openai,OpenAI,0,"Headcount: not public; Total compensation: not public; Team, function, seniority split: not public"
 7-deepmind,7,deepmind,Google DeepMind,0,"Headcount: not public; Total compensation: not public; Team, function, seniority split: not public"
 8-anthropic,8,anthropic,Anthropic,0.5,Surveys of researcher uplift: public; Autonomous AI R&D discoveries: not public
-8-openai,8,openai,OpenAI,0.5,"Surveys of researcher uplift: partly public (What researchers would trade for agents, not how much faster they work.); Autonomous AI R&D discoveries: partly public (One AI R&D case and interviews on who had the ideas, not a full record.)"
+8-openai,8,openai,OpenAI,0.75,"Surveys of researcher uplift: public; Autonomous AI R&D discoveries: partly public (One AI R&D case and interviews on who had the ideas, not a full record.)"
 8-deepmind,8,deepmind,Google DeepMind,0.25,"Surveys of researcher uplift: partly public (One survey of 12 researchers, on automation rather than speed-up.); Autonomous AI R&D discoveries: not public"
