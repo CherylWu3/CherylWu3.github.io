@@ -27,16 +27,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grote
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--head);color:var(--headink)}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px}
-.lede{font-size:18px;margin:0;max-width:62ch;opacity:.9}
+.lede{font-size:18px;margin:0;opacity:.9}
 .by{font-size:15px;margin:14px 0 0;opacity:.8}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .steps li{font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid rgba(247,241,232,.3);color:rgba(247,241,232,.7)}
 .steps li.done{border-color:rgba(247,241,232,.75);color:var(--headink)}
 .steps li.on{background:var(--headink);border-color:var(--headink);color:#39190F;font-weight:700}
-#stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+#stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){#stage{grid-template-columns:minmax(0,1fr)}}
-.kick{font-size:15px;color:var(--mute);margin:0 0 8px;font-weight:500}
-h2{font-size:clamp(23px,2.8vw,30px);line-height:1.25;font-weight:700;margin:0 0 28px;max-width:36ch}
+.kick{font-size:15px;margin:0 0 6px;font-weight:700}
+h2{font-size:clamp(19px,1.9vw,25px);line-height:1.25;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.spec{font-size:15px;color:var(--mute);margin:0 0 26px}
 .cap{font-size:15px;color:var(--mute);margin:0 0 12px}
 .chart{display:grid;gap:14px}
 .row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.5em;align-items:center;gap:12px}
@@ -54,7 +55,7 @@ h2{font-size:clamp(23px,2.8vw,30px);line-height:1.25;font-weight:700;margin:0 0 
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 4.8em;row-gap:4px}.nm{grid-column:1/-1}.nm small{display:inline;margin-left:6px}}
 .panel{background:var(--panel);border-radius:6px;padding:clamp(20px,3vw,32px)}
 .lab{font-size:15px;color:var(--mute);margin:0 0 2px;font-weight:500}
-.big{font-size:clamp(38px,5.5vw,54px);font-weight:800;line-height:1.05;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(34px,4.4vw,50px);font-weight:800;line-height:1.05;margin:0 0 8px;font-variant-numeric:tabular-nums}
 .u{font-size:18px;font-weight:500;color:var(--mute);margin-left:4px}
 .sub{margin:0 0 18px}
 input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
@@ -65,13 +66,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .verdict{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 0;margin:0 0 16px;border-block:1px solid var(--rule)}
 .pts{font-weight:800}
 .note{font-size:15px;margin:0 0 10px}
-.src{font-size:14px;color:var(--mute);margin:0 0 22px}
+.src{font-size:14px;color:var(--mute);margin:0 0 6px}
+.more{margin:0 0 22px}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0;min-height:32px}
+.more[open] summary{margin-bottom:6px}
 .src a{color:inherit}
 .res{grid-column:1/-1;max-width:900px}
-.res h2{margin-bottom:6px}
+.res h2{margin-bottom:6px;font-size:clamp(24px,3vw,32px)}
 .res .sub{font-size:19px}
 .dots{display:grid;gap:16px;margin:8px 0 28px}
-.drow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
+.drow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
 .drow .pt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .axis{position:relative;height:34px;border-bottom:1px solid var(--rule)}
 .tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
@@ -85,7 +89,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .axl span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
 @media(max-width:520px){.drow{grid-template-columns:minmax(0,1fr) 2.6em}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px}
-footer p{margin:0;max-width:72ch}
+footer p{margin:0 0 4px}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
@@ -93,7 +97,7 @@ footer p{margin:0;max-width:72ch}
 <header class="band">
   <div class="wrap">
     <h1>How big are China’s AI startups?</h1>
-    <p class="lede">Five questions comparing DeepSeek, Z.ai and Moonshot AI with OpenAI and Anthropic. Big-tech AI teams such as ByteDance’s and Alibaba’s are not included. Drag the slider to guess, then see how close you were.</p>
+    <p class="lede">Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic.</p>
     <p class="by">By Zilan Qian and Cheryl Wu</p>
     <ol class="steps" id="steps"><li>Headcount</li><li>Compute</li><li>Pay</li><li>Revenue</li><li>Funding</li></ol>
   </div>
@@ -103,7 +107,8 @@ footer p{margin:0;max-width:72ch}
   <div class="wrap" id="stage">
     <div>
       <p class="kick" id="kick">Question 1 of 5</p>
-      <h2 id="qt">OpenAI aims to have 8,000 employees by the end of 2026. How many employees does DeepSeek have?</h2>
+      <h2 id="qt">How many employees does DeepSeek have?</h2>
+      <p class="spec" id="sp">All staff, not only researchers; OpenAI’s is a target</p>
       <p class="cap" id="cap">Employees</p>
       <div class="chart pre" id="chart"></div>
     </div>
@@ -113,7 +118,9 @@ footer p{margin:0;max-width:72ch}
 
 <footer class="band">
   <div class="wrap">
-    <p>Figures from mid to late 2026, drawn from company filings, press reports, a Center for Technology &amp; Statecraft study and one estimate of our own. Sources are listed with each answer. Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
+    <p>Figures from mid to late 2026: company filings, press reports, a Center for Technology &amp; Statecraft study and one estimate of our own.</p>
+    <p>Big-tech AI teams such as ByteDance’s and Alibaba’s are not included.</p>
+    <p>Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
   </div>
 </footer>
 
@@ -121,57 +128,57 @@ footer p{margin:0;max-width:72ch}
 {
 const Q=[
   {t:'Headcount',rt:'Headcount (OpenAI target)',k:'v',f:'people',u:'employees',cap:'Employees',
-   q:'OpenAI aims to have 8,000 employees by the end of 2026. How many employees does DeepSeek have?',
+   h:'How many employees does DeepSeek have?',sp:'All staff, not only researchers; OpenAI’s is a target',
    us:{n:'OpenAI',s:'end-2026 target',v:8000,l:'8,000'},
    cn:{n:'DeepSeek',s:'Sep 2026, our estimate',v:400,l:'~400'},
-   rel:r=>r>=1?`OpenAI’s target would be ${X(r)} DeepSeek’s headcount.`:`DeepSeek would have ${X(1/r)} OpenAI’s target headcount.`,
-   eq:'DeepSeek would be as big as OpenAI’s target.',
-   ans:'About 400',line:'OpenAI’s target is about 20 times DeepSeek’s headcount.',
+   rel:r=>r>=1?`That’s 1/${sig(r)} of OpenAI’s target.`:`That’s ${X(1/r)} OpenAI’s target.`,
+   eq:'Same as OpenAI’s target.',
+   ans:'~400',line:'OpenAI’s target is about 20× that.',
    note:'DeepSeek’s figure is our rough estimate, not a reported count, based on the 317 or more people named on its April 2026 V4 technical report and about 150 job openings in September. OpenAI’s 8,000 is a hiring target; it had about 4,500 staff in March 2026 (about 11 times DeepSeek), according to anonymous sources cited by the FT. DeepSeek has reportedly aimed for about 1,000 staff by the end of 2026, which would make OpenAI’s target about 8 times DeepSeek’s headcount.',
    src:[['CNBC, citing the Financial Times (Mar 2026)','https://www.cnbc.com/2026/03/21/openai-to-nearly-double-workforce-to-8000-by-end-2026-ft-reports.html'],
         ['Caijing (Apr 2026)','https://news.caijingmobile.com/article/detail/568316'],
         ['Sina Finance (Sep 2026)','https://finance.sina.com.cn/jjxw/2026-09-08/doc-inirauia9588868.shtml']]},
 
-  {t:'Compute',k:'r',f:'b300',cap:'AI compute, in B300 equivalents (the number of Nvidia B300 chips that would provide it)',ad:50,
-   q:'Based on a study by the Center for Technology & Statecraft, how many times as much AI compute was Anthropic projected to have access to at the end of 2026 as DeepSeek?',
+  {t:'Compute',k:'r',f:'b300',cap:'Compute, in Nvidia B300-chip equivalents',ad:50,
+   h:'Anthropic has how many times DeepSeek’s compute?',sp:'Projected compute access at end-2026, Center for Technology & Statecraft',
    us:{n:'Anthropic',s:'end-2026 projection',v:1.8e6,l:'1.8M'},
    cn:{n:'DeepSeek',s:'end-2026 projection',v:35e3,l:'35k'},
-   rel:r=>r>=1?`DeepSeek would have 1/${sig(r)} of Anthropic’s compute.`:`DeepSeek would have ${X(1/r)} Anthropic’s compute.`,
-   eq:'DeepSeek would have as much compute as Anthropic.',
-   ans:'About 50×',line:'Roughly 1.8 million vs. 35,000 B300 equivalents.',
-   note:'Both figures are the study’s projections for the end of 2026. This pair is far wider than average: across the top five labs in each country, the study puts the US lead at about 10 times.',
+   rel:r=>r>=1?`DeepSeek: 1/${sig(r)} of Anthropic’s.`:`DeepSeek: ${X(1/r)} Anthropic’s.`,
+   eq:'Same compute as Anthropic.',
+   ans:'~50×',line:'1.8M vs. 35k B300 equivalents.',
+   note:'A B300 equivalent counts compute as the number of Nvidia B300 chips that would provide it. This pair is far wider than average: across the top five labs in each country, the study puts the US lead at about 10 times.',
    src:[['Pilz and Khan, “A US-China Net Assessment in AI Compute,” Center for Technology & Statecraft (Dec 2026)','https://techstatecraft.org/compute/']]},
 
   {t:'Pay',k:'v',f:'usd',u:'a year',cap:'Staff cost per employee, per year',
-   q:'On average, Anthropic spent $1.56 million per employee per year (including salaries, benefits and recorded stock compensation, but not stock grants whose cost was booked only when it went public). How much did Z.ai spend per employee each year?',
+   h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay (excluding Anthropic’s IPO-booked stock)',
    us:{n:'Anthropic',s:'year to Sep 2026',v:1562715,l:'$1.56M'},
    cn:{n:'Z.ai',s:'year to Jun 2026',v:195085,l:'$195k'},
-   rel:r=>r>=1?`Anthropic’s average would be ${X(r)} Z.ai’s.`:`Z.ai’s average would be ${X(1/r)} Anthropic’s.`,
-   eq:'Z.ai would spend as much per employee as Anthropic.',
-   ans:'About $195,000',line:'Anthropic’s average is about 8 times Z.ai’s.',
+   rel:r=>r>=1?`That’s 1/${sig(r)} of Anthropic’s.`:`That’s ${X(1/r)} Anthropic’s.`,
+   eq:'Same as Anthropic.',
+   ans:'~$195k',line:'Anthropic’s is about 8× that.',
    note:'Both figures are the employer’s total staff cost per employee, including the accounting cost of stock grants, not take-home pay, averaged over 12 months from company filings. Z.ai’s is converted at market exchange rates, with no purchasing-power adjustment. Counting the stock grants whose cost Anthropic booked only when it went public, its figure is about $3.6 million, about 19 times Z.ai’s; that is probably the fairer comparison, because Z.ai’s accounting spreads such costs over time. Both include non-research staff.',
    src:[['Anthropic IPO prospectus (Nov 2026)','https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm'],
         ['Z.ai 2025 annual report','https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf'],
         ['Z.ai 2026 interim report','https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf']]},
 
   {t:'Revenue',k:'v',f:'usd',u:'a year',cap:'Annualized revenue',
-   q:'In early October 2026, OpenAI’s annualized revenue was reported at about $50 billion. What annualized revenue was Moonshot AI, the maker of Kimi, reported to have reached in August 2026?',
+   h:'What was Moonshot AI’s annualized revenue in August?',sp:'Recent revenue scaled up to a year. Moonshot AI makes Kimi.',
    us:{n:'OpenAI',s:'early Oct 2026',v:50e9,l:'$50B'},
    cn:{n:'Moonshot AI',s:'Aug 2026',v:1e9,l:'$1B'},
-   rel:r=>r>=1?`OpenAI’s figure would be ${X(r)} Moonshot’s.`:`Moonshot’s figure would be ${X(1/r)} OpenAI’s.`,
-   eq:'Moonshot’s figure would match OpenAI’s.',
-   ans:'About $1 billion',line:'OpenAI’s figure is about 50 times Moonshot’s.',
+   rel:r=>r>=1?`That’s 1/${sig(r)} of OpenAI’s.`:`That’s ${X(1/r)} OpenAI’s.`,
+   eq:'Same as OpenAI.',
+   ans:'~$1B',line:'OpenAI’s is about 50× that.',
    note:'Both are run rates: recent revenue scaled up to a year, which each firm defines its own way. Both figures come from anonymous sources. Moonshot’s was growing fast (up from $300 million in June). On a basis closer to Anthropic’s, OpenAI’s figure was reportedly nearer $70 billion (Reuters, late September).',
    src:[['Bloomberg, citing the Financial Times (Oct 2026)','https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says'],
         ['Bloomberg (Sep 2026)','https://www.bloomberg.com/news/articles/2026-09-11/china-ai-star-moonshot-eyes-2-billion-annualized-sales-in-2026']]},
 
   {t:'Funding',k:'r',f:'usd',cap:'Capital raised from investors',
-   q:'Through November 2026, roughly how many times as much capital had Anthropic raised from investors as Z.ai (counting new money actually received from share sales, whether in private rounds, at IPOs or afterwards, and from convertible notes and bonds)?',
+   h:'Anthropic raised how many times Z.ai’s funding?',sp:'New money received from share sales, including IPOs, and convertible debt',
    us:{n:'Anthropic',s:'to Nov 2026',v:258.678e9,l:'$259B'},
    cn:{n:'Z.ai',s:'to Sep 2026',v:10.858e9,l:'$10.9B+'},
-   rel:r=>r>=1?`Z.ai would have raised 1/${sig(r)} of Anthropic’s total.`:`Z.ai would have raised ${X(1/r)} Anthropic’s total.`,
-   eq:'Z.ai would have raised as much as Anthropic.',
-   ans:'About 24×',line:'About $259 billion vs. at least $10.9 billion.',
+   rel:r=>r>=1?`Z.ai: 1/${sig(r)} of Anthropic’s total.`:`Z.ai: ${X(1/r)} Anthropic’s total.`,
+   eq:'Same as Anthropic.',
+   ans:'~24×',line:'$259B vs. at least $10.9B.',
    note:'Anthropic’s total includes $91.6 billion from its November 2026 IPO and a $26 billion share sale to chip and cloud suppliers alongside it. Z.ai’s includes eight pre-IPO rounds, its January 2026 IPO, two later share sales and a $3 billion convertible bond (debt that can turn into shares). Counting about $67 billion of conditional convertible-note commitments Anthropic has not yet drawn would widen the gap to about 30 times; Z.ai’s total is a lower bound, which narrows it slightly.',
    src:[['Anthropic IPO prospectus','https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm'],
         ['Anthropic 8-K (Nov 2026)','https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm'],
@@ -210,8 +217,9 @@ function steps(){
 function show(){
   const q=Q[i],[lo,hi]=range(q);
   steps();
-  $('kick').textContent=`Question ${i+1} of ${Q.length} · ${q.t}`;
-  $('qt').textContent=q.q;
+  $('kick').textContent=`${q.t} · ${i+1} of ${Q.length}`;
+  $('qt').textContent=q.h;
+  $('sp').textContent=q.sp;
   $('cap').textContent=q.cap;
   const c=$('chart');
   c.className='chart pre';
@@ -233,7 +241,7 @@ function upd(){
   const q=Q[i],r=ratio(q,x),S=Math.max(1,1/r);
   bar('us',100/S);
   bar('gs',100/(r*S));
-  $('out').innerHTML=q.k==='r'?X(x):F[q.f].l(x)+` <span class="u">${q.u}</span>`;
+  $('out').innerHTML=q.k==='r'?X(x):F[q.f].s(x)+` <span class="u">${q.u}</span>`;
   $('rel').textContent=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
   val('gs',q.k==='v'?F[q.f].s(x):r>=1?'1/'+sig(r):X(1/r));
   $('guess').setAttribute('aria-valuetext',$('out').textContent);
@@ -242,8 +250,7 @@ function upd(){
 function reveal(){
   const q=Q[i],ra=q.us.v/q.cn.v,rg=ratio(q,x);
   const e=Math.abs(Math.log10(rg/ra)),pts=Math.round(100*Math.max(0,1-e)),f=Math.pow(10,e);
-  const said=q.k==='r'?X(x):F[q.f].l(x)+' '+q.u;
-  const verdict=f<1.25?'Spot on.':`That makes the gap ${X(f)} too ${rg<ra?'small':'large'}.`;
+  const verdict=f<1.25?'Spot on':`Your gap: ${X(f)} too ${rg<ra?'small':'large'}`;
   res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts});
   const S=Math.max(1,1/rg);
   $('chart').className='chart';
@@ -253,9 +260,9 @@ function reveal(){
   const w=100/(ra*S);
   reduce?bar('cn',w):requestAnimationFrame(()=>requestAnimationFrame(()=>bar('cn',w)));
   $('panel').innerHTML=`<p class="lab">Answer</p><p class="big">${q.ans}</p><p class="sub">${q.line}</p>
-    <p class="verdict"><span>You guessed ${said}. ${verdict}</span><span class="pts">+${pts} points</span></p>
-    <p class="note">${q.note}</p>
-    <p class="src">Sources: ${q.src.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('; ')}</p>
+    <p class="verdict"><span>${verdict}</span><span class="pts">+${pts} pts</span></p>
+    <details class="more"><summary>Notes and sources</summary><p class="note">${q.note}</p>
+    <p class="src">Sources: ${q.src.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('; ')}</p></details>
     <button id="next">${i<Q.length-1?'Next question':'See your results'}</button>`;
   $('next').onclick=()=>{i++;i<Q.length?show():results();top()};
   $('next').focus({preventScroll:true});
