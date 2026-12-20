@@ -129,6 +129,8 @@ footer p{margin:0 0 4px}
 
 <footer class="band">
   <div class="wrap">
+    <p id="srcnote">Sources for every number appear here once you finish the quiz.</p>
+    <section id="srcs" hidden>
     <h2 class="dh">Where the numbers come from</h2>
     <div class="tw"><table class="stack ds">
 <thead><tr><th scope="col">Company</th><th scope="col">Figure</th><th scope="col">Source</th><th scope="col">Type</th></tr></thead>
@@ -137,8 +139,8 @@ footer p{margin:0 0 4px}
 <tr><td data-l="Company">OpenAI</td><td data-l="Figure">~8,000: hiring target for end-2026 (about 4,500 staff in March 2026)</td><td data-l="Source">Financial Times, reported by <a href="https://www.cnbc.com/2026/03/21/openai-to-nearly-double-workforce-to-8000-by-end-2026-ft-reports.html" target="_blank" rel="noopener">CNBC</a> (21 Mar 2026)</td><td data-l="Type">Press report, anonymous sources</td></tr>
 <tr><td data-l="Company">DeepSeek</td><td data-l="Figure">~400, September 2026</td><td data-l="Source">Based on at least 317 people named on its V4 technical report (<a href="https://news.caijingmobile.com/article/detail/568316" target="_blank" rel="noopener">Caijing</a>, Apr 2026) and about 150 job openings (<a href="https://finance.sina.com.cn/jjxw/2026-09-08/doc-inirauia9588868.shtml" target="_blank" rel="noopener">Sina Finance</a>, 8 Sep 2026)</td><td data-l="Type">Our estimate</td></tr>
 <tr class="grp"><th colspan="4" scope="colgroup">Compute</th></tr>
-<tr><td data-l="Company">Anthropic</td><td data-l="Figure">1.8 million B300 equivalents, projected for end-2026</td><td data-l="Source">Pilz and Khan, <a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">“A US-China Net Assessment in AI Compute”</a>, Center for Technology &amp; Statecraft (Dec 2026)</td><td data-l="Type">Research estimate</td></tr>
-<tr><td data-l="Company">DeepSeek</td><td data-l="Figure">35,000 B300 equivalents, projected for end-2026</td><td data-l="Source">Same study</td><td data-l="Type">Research estimate</td></tr>
+<tr><td data-l="Company">Anthropic</td><td data-l="Figure">1.8 million B300 equivalents, projected for end-2026 (80% interval: 1.3–2.5 million)</td><td data-l="Source">Pilz and Khan, <a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">“A US-China Net Assessment in AI Compute”</a>, Center for Technology &amp; Statecraft (Dec 2026), Table D1</td><td data-l="Type">Research estimate</td></tr>
+<tr><td data-l="Company">DeepSeek</td><td data-l="Figure">35,000 B300 equivalents, projected for end-2026 (80% interval: 20,000–64,000)</td><td data-l="Source">Same study, Table C1</td><td data-l="Type">Research estimate</td></tr>
 <tr class="grp"><th colspan="4" scope="colgroup">Pay</th></tr>
 <tr><td data-l="Company">Anthropic</td><td data-l="Figure">$1.56 million per employee, Oct 2025 to Sep 2026</td><td data-l="Source"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026): recorded personnel expense divided by average headcount</td><td data-l="Type">Company filing</td></tr>
 <tr><td data-l="Company">Z.ai</td><td data-l="Figure">$195,000 per employee, Jul 2025 to Jun 2026</td><td data-l="Source"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0419/2026041900085.pdf" target="_blank" rel="noopener">2025 annual report</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf" target="_blank" rel="noopener">2026 interim report</a> (Hong Kong Stock Exchange): total staff remuneration divided by average headcount</td><td data-l="Type">Company filing</td></tr>
@@ -150,6 +152,7 @@ footer p{margin:0 0 4px}
 <tr><td data-l="Company">Z.ai</td><td data-l="Figure">At least $10.9 billion, to Sep 2026</td><td data-l="Source"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf" target="_blank" rel="noopener">Prospectus</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf" target="_blank" rel="noopener">IPO allotment results</a> and share-sale announcements (<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900035.pdf" target="_blank" rel="noopener">July</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf" target="_blank" rel="noopener">September</a>, including the bond) on the Hong Kong Stock Exchange: over RMB 8.36 billion in pre-IPO rounds, HK$5.0 billion from the IPO, HK$47.1 billion from two share sales and a $3.0 billion convertible bond</td><td data-l="Type">Company filings</td></tr>
 </tbody></table></div>
     <p>Currency: renminbi converted at European Central Bank average rates for each period (the 2025 average for Z.ai’s pre-IPO rounds); Hong Kong dollars at 7.8 per US dollar.</p>
+    </section>
     <p>Big-tech AI teams such as ByteDance’s and Alibaba’s are not included.</p>
     <p>Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
   </div>
@@ -177,7 +180,7 @@ const Q=[
    rel:r=>r>=1?`DeepSeek: 1/${sig(r)} of Anthropic’s.`:`DeepSeek: ${X(1/r)} Anthropic’s.`,
    eq:'Same compute as Anthropic.',
    ans:'~50×',line:'1.8M vs. 35k B300 equivalents.',
-   note:'A B300 equivalent counts compute as the number of Nvidia B300 chips that would provide it. This pair is far wider than average: across the top five labs in each country, the study puts the US lead at about 10 times.',
+   note:'A B300 equivalent counts compute as the number of Nvidia B300 chips that would provide it. The study’s 80% intervals are 1.3M–2.5M for Anthropic and 20k–64k for DeepSeek. This pair is far wider than average: comparing the five leading AI teams in each country, the study puts the US lead at about 10 times.',
    src:[['Pilz and Khan, “A US-China Net Assessment in AI Compute,” Center for Technology & Statecraft (Dec 2026)','https://techstatecraft.org/compute/']]},
 
   {t:'Pay',k:'v',f:'usd',u:'a year',cap:'Staff cost per employee, per year',
@@ -321,7 +324,8 @@ function results(){
       <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span style="left:${pos(t)}%">${t===1?'Equal':t+'×'}</span>`).join('')}</div><div></div></div>
     </div>
     <button id="again">Play again</button></div>`;
-  $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;show();top()};
+  $('srcs').hidden=false;$('srcnote').hidden=true;
+  $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;$('srcs').hidden=true;$('srcnote').hidden=false;show();top()};
   $('again').focus({preventScroll:true});
 }
 
