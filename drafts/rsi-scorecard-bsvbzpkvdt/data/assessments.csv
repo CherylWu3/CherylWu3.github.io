@@ -5,9 +5,9 @@
 2-anthropic,2,anthropic,Anthropic,0,Training spend per model recipe: not public; Capability against that spend: not public
 2-openai,2,openai,OpenAI,0,Training spend per model recipe: not public; Capability against that spend: not public
 2-deepmind,2,deepmind,Google DeepMind,0,Training spend per model recipe: not public; Capability against that spend: not public
-3-anthropic,3,anthropic,Anthropic,0.25,Pre-training loss per run: public; Pre-training compute per run: not public; Validation experiments per run: not public
-3-openai,3,openai,OpenAI,0.25,Pre-training loss per run: public; Pre-training compute per run: not public; Validation experiments per run: not public
-3-deepmind,3,deepmind,Google DeepMind,0,Pre-training loss per run: not public; Pre-training compute per run: not public; Validation experiments per run: not public
+3-anthropic,3,anthropic,Anthropic,0.25,Pre-training loss per run: public; Pre-training compute per run: not public; Pretraining curves of experiments: not public
+3-openai,3,openai,OpenAI,0.25,Pre-training loss per run: public; Pre-training compute per run: not public; Pretraining curves of experiments: not public
+3-deepmind,3,deepmind,Google DeepMind,0,Pre-training loss per run: not public; Pre-training compute per run: not public; Pretraining curves of experiments: not public
 4-anthropic,4,anthropic,Anthropic,0,Post-training compute: not public; ECI against post-training compute: not public; AI R&D scores against that compute: not public
 4-openai,4,openai,OpenAI,0,Post-training compute: not public; ECI against post-training compute: not public; AI R&D scores against that compute: not public
 4-deepmind,4,deepmind,Google DeepMind,0,Post-training compute: not public; ECI against post-training compute: not public; AI R&D scores against that compute: not public

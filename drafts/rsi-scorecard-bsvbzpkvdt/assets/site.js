@@ -1,106 +1,100 @@
-// Elasticity's RSI Disclosure Scorecard, standalone website. All content is in index.html; this
-// script switches the evidence between "All three" and one company's evidence, marks the current
-// section in the nav, and shows the title in the nav once the page's own title has scrolled away.
-// Without it the page shows everything.
+// Elasticity's RSI Disclosure Scorecard. Shows the evidence for one ask at a time, beside the
+// scorecard table: click a row (or use the arrow keys on a row's link) to switch. The address
+// (#ask-3) follows the selection, so a link can open a particular ask. Without this script the page
+// shows every ask's evidence, one after another.
 (function () {
-  // ---- Company view ------------------------------------------------------------------------------
-  // "All three" shows each company's score and what is missing; a company's button shows that
-  // company's evidence only. A link to a company's panel (#ask-3-openai) opens that company's view.
-  var ev = document.getElementById('evidence');
-  var PANEL = /^#ask-\d+-(anthropic|openai|deepmind)$/;
-  var navH = function () { var n = document.querySelector('.site-nav'); return n ? n.offsetHeight : 0; };
-  function askAtTop() {
-    var line = navH() + 90, asks = document.querySelectorAll('.rsi-ask');
-    for (var i = 0; i < asks.length; i++) {
-      var r = asks[i].getBoundingClientRect();
-      if (r.bottom > line) return { el: asks[i], top: r.top };
-    }
-    return null;
-  }
-  function applyFilter(which, keepPlace) {
-    if (!ev) return;
-    var keep = keepPlace ? askAtTop() : null;
-    ev.setAttribute('data-view', which);
-    document.querySelectorAll('.rsi-chip[data-filter]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === which ? 'true' : 'false');
-    });
-    // Keep the ask that was at the top of the screen in the same place.
-    if (keep && keep.top < window.innerHeight) {
-      var shift = keep.el.getBoundingClientRect().top - keep.top;
-      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
-    }
-  }
-  function openPanel(hash) {
-    var m = PANEL.exec(hash || '');
-    if (!m) return false;
-    applyFilter(m[1]);
-    var el = document.getElementById(hash.slice(1));
-    if (el) el.scrollIntoView({ block: 'start' });
-    return true;
-  }
-  document.querySelectorAll('.rsi-chip[data-filter]').forEach(function (b) {
-    b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter'), true); });
-  });
-  // A link to an ask (#ask-3), such as a score in the table, shows that ask in the "All three" view.
-  var ASK = /^#ask-\d+$/;
-  function openAsk(hash) {
-    if (!ASK.test(hash || '')) return false;
-    applyFilter('all');
-    var el = document.getElementById(hash.slice(1));
-    if (el) el.scrollIntoView({ block: 'start' });
-    return true;
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#ask-"]');
-    if (!a) return;
-    var h = a.getAttribute('href');
-    if (!PANEL.test(h) && !ASK.test(h)) return;
-    e.preventDefault();
-    history.pushState(null, '', h);
-    if (!openPanel(h)) openAsk(h);
-  });
-  window.addEventListener('hashchange', function () { if (!openPanel(location.hash)) openAsk(location.hash); });
-  window.addEventListener('popstate', function () { if (!openPanel(location.hash) && !openAsk(location.hash)) applyFilter('all'); });
-  if (!openPanel(location.hash)) applyFilter('all');
-  // Print everything: every company's evidence.
-  var before = null;
-  window.addEventListener('beforeprint', function () { if (ev) { before = ev.getAttribute('data-view'); ev.removeAttribute('data-view'); } });
-  window.addEventListener('afterprint', function () { if (ev && before) applyFilter(before); });
+  var details = Array.prototype.slice.call(document.querySelectorAll('.sc-detail'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.sc-row'));
+  if (!details.length || !rows.length) return;
+  document.documentElement.classList.add('sc-explorer');
+  var pane = document.getElementById('evidence');
+  var wide = window.matchMedia('(min-width: 1200px)');   // the two-column layout (see site.css)
+  var current = null;
+  // The script shows each ask itself, so the articles give up their ids: otherwise the browser would
+  // keep scrolling to the one named in the address (#ask-5) while the page loads.
+  var byAsk = {};
+  details.forEach(function (d) { byAsk[d.getAttribute('data-ask')] = d; d.removeAttribute('id'); });
 
-  // ---- Current section in the nav ---------------------------------------------------------------
-  var links = {};
-  document.querySelectorAll('.site-links a[data-nav]').forEach(function (a) { links[a.getAttribute('data-nav')] = a; });
-  var order = ['scorecard', 'evidence'];
-  var sections = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-  function markCurrent() {
-    var line = window.innerHeight * 0.35;
-    var current = null;
-    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'evidence';
-    Object.keys(links).forEach(function (k) {
-      var on = k === current;
-      links[k].classList.toggle('is-current', on);
-      if (on) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current');
-    });
+  function askFrom(hash) {
+    var m = /^#(?:ask|row)-(\d+)(?:-[a-z]+)?$/.exec(hash || '');
+    return m && byAsk[m[1]] ? m[1] : null;
   }
-  var queued = false;
-  window.addEventListener('scroll', function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; markCurrent(); });
-  }, { passive: true });
-  window.addEventListener('resize', markCurrent);
-  markCurrent();
 
-  // ---- Title in the nav, once the page's own title has scrolled out of view ---------------------
-  var nav = document.querySelector('.site-nav');
-  var title = document.querySelector('.rsi-title');
-  if (nav && title && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      var e = entries[0];
-      nav.classList.toggle('is-past-title', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }, { rootMargin: '-56px 0px 0px 0px' }).observe(title);
-  } else if (nav) {
-    nav.classList.add('is-past-title');
+  function select(n, opts) {
+    opts = opts || {};
+    n = String(n);
+    current = n;
+    details.forEach(function (d) { d.hidden = d.getAttribute('data-ask') !== n; });
+    rows.forEach(function (r) {
+      var on = r.getAttribute('data-ask') === n;
+      r.classList.toggle('is-current', on);
+      var a = r.querySelector('.sc-ask-link');
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (opts.hash !== false && history.replaceState) history.replaceState(null, '', '#ask-' + n);
+    if (wide.matches) pane.scrollTop = 0;
+    else if (opts.reveal) byAsk[n].scrollIntoView({ block: 'start' });
+  }
+
+  rows.forEach(function (r, i) {
+    r.addEventListener('click', function (e) {
+      e.preventDefault();
+      select(r.getAttribute('data-ask'), { reveal: true });
+    });
+    var link = r.querySelector('.sc-ask-link');
+    link.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : -1;
+      if (j < 0 || j >= rows.length) return;
+      e.preventDefault();
+      rows[j].querySelector('.sc-ask-link').focus();
+      select(rows[j].getAttribute('data-ask'));
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    var n = askFrom(location.hash);
+    if (n) select(n, { hash: false, reveal: true });
+  });
+
+  // Print every ask's evidence.
+  window.addEventListener('beforeprint', function () { details.forEach(function (d) { d.hidden = false; }); });
+  window.addEventListener('afterprint', function () { if (current) select(current, { hash: false }); });
+
+  // Hovering over a data-point dot names the data point at once (in place of the slower browser tooltip).
+  var tip = document.createElement('div');
+  tip.className = 'sc-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  Array.prototype.forEach.call(document.querySelectorAll('.sc-dot[title]'), function (d) {
+    d.setAttribute('data-tip', d.getAttribute('title'));
+    d.removeAttribute('title');
+  });
+  function hideTip() { tip.hidden = true; }
+  document.addEventListener('mouseover', function (e) {
+    var d = e.target.closest ? e.target.closest('.sc-dot[data-tip]') : null;
+    if (!d) { hideTip(); return; }
+    tip.textContent = d.getAttribute('data-tip');
+    tip.hidden = false;
+    var r = d.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8));
+    var y = r.top - h - 7;
+    if (y < 8) y = r.bottom + 7;
+    tip.style.left = Math.round(x) + 'px';
+    tip.style.top = Math.round(y) + 'px';
+  });
+  window.addEventListener('scroll', hideTip, true);
+
+  // Opening the page at an ask (#ask-5): on wide screens keep the page at the top, with that ask in the
+  // pane (the browser has already jumped to the anchor); on narrow screens go to the ask's evidence.
+  var first = askFrom(location.hash);
+  select(first || rows[0].getAttribute('data-ask'), { hash: false });
+  if (first) {
+    var place = function () {
+      if (wide.matches) window.scrollTo(0, 0);
+      else byAsk[first].scrollIntoView({ block: 'start' });
+    };
+    place();
+    window.addEventListener('load', place);
   }
 })();
