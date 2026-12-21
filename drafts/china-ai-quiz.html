@@ -17,140 +17,133 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* Riverbed design rules: ~/Dropbox/website/design/riverbed-design-system.pdf.
+   Eight colors, four text sizes (2rem, 1.25rem, 1rem, 0.9rem), no all-caps, no boxes around content. */
 :root{color-scheme:light;
-  --bg:#fafaf8;--text:#3a3a3a;--ink:#1a2744;--link:#2b5797;--accent:#4a7ab5;
-  --mute:#6f6f6f;--rule:#e0ddd6;--panel:#ffffff;--track:#ebe8e1;
-  --us:#2B5797;--cn:#B04040;--gold:#C9973B}
+  --paper:#FAFAF8;--ink:#1A2744;--navy:#2B5797;--text:#3A3A3A;--gray:#666666;--white:#FFFFFF;--line:#E0DDD6;--fog:#C8D1E0;
+  /* Chart colors, used only inside the two charts: US navy, China brick, gold for the answer. */
+  --us:#2B5797;--cn:#B04040;--gold:#C9973B;
+  --serif:Lora,Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--link);text-underline-offset:.18em}
-.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.nav{border-bottom:1px solid var(--rule);background:var(--bg);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
-.brand{font-family:Lora,Georgia,serif;font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none}
-.navl{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.navl a{font-size:.95rem;font-weight:600;color:#555;letter-spacing:.02em;text-decoration:none}
-.navl a:hover,.brand:hover{color:var(--link)}
-@media(max-width:760px){.navl{display:none}}
-header{background:var(--ink);color:#fff}
-header h1{color:#fff}
-h1,h2{font-family:Lora,Georgia,serif;color:var(--ink)}
-h1{font-size:clamp(32px,4.6vw,46px);line-height:1.2;font-weight:600;margin:0 0 12px}
-.lede{font-size:18px;margin:0;color:rgba(255,255,255,.92)}
-.score{font-size:15px;margin:6px 0 0;color:rgba(255,255,255,.8)}
-.by{font-size:15px;margin:12px 0 0;color:rgba(255,255,255,.8)}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.steps li{font-size:14px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
-.steps li.done{border-color:rgba(255,255,255,.75);color:#fff}
-.steps li.on{background:#fff;border-color:#fff;color:var(--ink);font-weight:600}
-footer{background:var(--ink);color:#c8d1e0;text-align:center;padding:2rem 16px}
-footer a{color:#a0b4d0;font-size:.85rem;font-weight:600;text-decoration:none;margin:0 14px}
-footer a:hover{color:#fff}
-#stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:860px){#stage{grid-template-columns:minmax(0,1fr)}}
-.kick{font-size:15px;margin:0 0 6px;font-weight:700;color:var(--link)}
-h2{font-size:clamp(19px,1.85vw,25px);line-height:1.3;font-weight:600;margin:0 0 6px;text-wrap:balance}
-.spec{font-size:15px;color:var(--mute);margin:0 0 26px}
-.cap{font-size:15px;color:var(--mute);margin:0 0 12px}
-.chart{display:grid;gap:14px}
-.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.5em;align-items:center;gap:12px}
-.nm{font-weight:600;font-size:16px;line-height:1.2;color:var(--ink)}
-.nm small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
-.trk{position:relative;height:44px;background:var(--track);border-radius:3px}
-.bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;border-radius:3px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+html{font-size:17px;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1rem/1.7 var(--sans);overflow-x:clip}
+p{margin:0}
+a{color:var(--navy);text-underline-offset:.18em;transition:color .2s}
+a:hover{color:var(--ink)}
+b{font-weight:600}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.nav .wrap{max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand,.brand:hover{font:700 1.25rem/1.3 var(--serif);color:var(--ink);text-decoration:none}
+.navl{display:flex;gap:40px;list-style:none;margin:0;padding:0}
+.navl a{font-size:.9rem;font-weight:600;text-decoration:none}
+h1,h2{font-family:var(--serif);font-weight:700;color:var(--ink);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:2rem}
+h2{font-size:1.25rem}
+.small{font-size:.9rem;line-height:1.5;color:var(--gray)}
+header{padding-top:40px}
+.lede{margin-top:16px}
+header .small{margin-top:8px}
+main{padding:40px 0 80px}
+.spec{margin-top:8px}
+.chart{display:grid;gap:16px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5em;align-items:center;gap:16px}
+.nm{font-weight:600}
+.nm small{display:block;font-weight:400;font-size:.9rem;line-height:1.5;color:var(--gray)}
+.trk{position:relative;height:40px}
+.trk::before{content:"";position:absolute;left:0;top:-8px;bottom:-8px;border-left:1px solid var(--line)}
+.bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .bar.us{background:var(--us)}
 .bar.cn{background:var(--cn);min-width:0}
 .bar.gs{border:2px dashed var(--ink);background:transparent;transition-duration:.12s}
-.q{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:var(--mute)}
+.q{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gray)}
 .chart:not(.pre) .q{display:none}
 .chart:not(.pre) .bar.cn{min-width:3px}
-.val{font-weight:600;color:var(--ink);font-size:16px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 4.8em;row-gap:4px}.nm{grid-column:1/-1}.nm small{display:inline;margin-left:6px}}
-.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(20px,3vw,32px)}
-.lab{font-size:15px;color:var(--mute);margin:0 0 2px;font-weight:500}
-.big{font-family:Lora,Georgia,serif;color:var(--ink);font-size:clamp(34px,4.4vw,50px);font-weight:700;line-height:1.05;margin:0 0 8px;font-variant-numeric:tabular-nums}
-.u{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:18px;font-weight:400;color:var(--mute);margin-left:4px}
-.sub{margin:0 0 18px}
-input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--link);cursor:pointer}
-.sc{position:relative;height:30px;margin:-4px 8px 22px}
-.sc i{position:absolute;top:0;width:1px;height:7px;background:var(--mute)}
-.sc span{position:absolute;top:8px;left:0;font-style:normal;transform:translateX(-50%);font-size:14px;color:var(--mute);white-space:nowrap}
-button{font:inherit;font-size:17px;font-weight:600;min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;transition:background .2s}
-button:hover{background:var(--link)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.verdict{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 0;margin:0 0 16px;border-block:1px solid var(--rule)}
-.pts{font-weight:700;color:var(--ink)}
-.note{font-size:15px;margin:0 0 10px}
-.more{margin:0 0 22px}
-.dsrc{margin-top:22px;font-size:15px}
-.dsrc p{margin:0 0 4px}
-.dsrc .lab{margin-bottom:6px}
-.dsrc b{color:var(--ink);font-weight:600}
-.who{margin:0 0 26px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-button.opt{font-size:15px;font-weight:500;min-height:40px;padding:6px 16px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
-button.opt:hover{background:var(--track)}
-button.opt[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.thx{font-size:15px;color:var(--mute);margin:8px 0 0;min-height:1.5em}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-a.btn{display:inline-flex;align-items:center;font-size:17px;font-weight:600;min-height:48px;padding:10px 24px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:background .2s}
-a.btn:hover{background:var(--link);color:#fff}
-button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-button.ghost:hover{background:var(--track)}
-.more summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15px;padding:6px 0;min-height:32px}
-.more[open] summary{margin-bottom:6px}
-.res{grid-column:1/-1;max-width:900px}
-.res h2{margin-bottom:6px;font-size:clamp(26px,3.2vw,34px)}
-.res .sub{font-size:19px}
-.dots{display:grid;gap:16px;margin:8px 0 28px}
-.drow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
-.drow .pt{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.axis{position:relative;height:34px;border-bottom:1px solid var(--rule)}
-.tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
-.tick.par{border-left:2px solid var(--mute)}
-.seg{position:absolute;top:50%;height:2px;background:var(--mute);transform:translateY(-50%)}
+.val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cap{margin-top:16px}
+/* Running text stays near 75 characters a line. */
+.cap,.panel>p,.more .small{max-width:40em}
+.panel{margin-top:24px}
+.panel>p+p{margin-top:8px}
+input[type=range]{display:block;width:100%;height:44px;margin:8px 0 0;accent-color:var(--navy);cursor:pointer}
+.sc{position:relative;height:32px;margin:0 8px}
+.sc i{position:absolute;top:0;width:1px;height:7px;background:var(--gray);font-style:normal}
+.sc span{position:absolute;top:6px;left:0;transform:translateX(-50%);font-size:.9rem;line-height:1.5;color:var(--gray);white-space:nowrap}
+button,a.btn{display:inline-flex;align-items:center;font:600 .9rem/1.5 var(--sans);min-height:44px;padding:8px 24px;border:0;border-radius:4px;background:var(--navy);color:var(--white);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s}
+button:hover,a.btn:hover{background:var(--ink);color:var(--white)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.go{margin-top:24px}
+button.txt{background:none;color:var(--navy);padding:8px 0}
+button.txt:hover{background:none;color:var(--ink)}
+.more{margin-top:16px}
+.more summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--navy);transition:color .2s}
+.more summary:hover{color:var(--ink)}
+.more .small{margin-top:8px}
+.dots{display:grid;gap:16px;margin-top:24px}
+.drow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:16px;align-items:center}
+.drow .pt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.axis{position:relative;height:34px;border-bottom:1px solid var(--line)}
+.tick{position:absolute;bottom:0;height:8px;border-left:1px solid var(--gray)}
+.tick.par{top:0;height:auto}
+.seg{position:absolute;top:50%;height:2px;background:var(--gray);transform:translateY(-50%)}
 .m{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
 .m.a,.k.a{background:var(--gold)}
-.m.g,.k.g{background:#fff;border:2.5px solid var(--ink)}
-.k{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
-.axl .axis{border:0;height:20px}
-.axl span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
-@media(max-width:520px){.drow{grid-template-columns:minmax(0,1fr) 2.6em}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}}
-@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.m.g,.k.g{background:var(--white);border:2px solid var(--ink)}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 8px 0 16px}
+.lg{white-space:nowrap}
+.axl .axis{border:0;height:24px}
+.axl span{position:absolute;transform:translateX(-50%);font-size:.9rem;line-height:1.5;color:var(--gray);white-space:nowrap}
+/* End labels sit inside the axis so they are not cut off on phones. */
+.sc i:first-child span,.axl span:first-child{transform:none}
+.sc i:last-child span,.axl span:last-child{transform:translateX(-100%)}
+.who{margin-top:24px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button.opt{background:none;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);padding:8px 16px;min-height:40px}
+button.opt:hover{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button.opt[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.thx{margin-top:8px;min-height:1.5em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:24px}
+footer{background:var(--ink);padding:40px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+footer a{display:inline-flex;align-items:center;gap:8px;color:var(--fog);font-size:.9rem;font-weight:600;text-decoration:none}
+footer a:hover{color:var(--white)}
+footer svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+@media(max-width:760px){.navl{display:none}.axl span.o{display:none}}
+@media(max-width:600px){.wrap{padding:0 16px}h1{font-size:1.6rem}main{padding-bottom:56px}}
+@media(max-width:520px){
+  .row{grid-template-columns:minmax(0,1fr) 4.8em;row-gap:4px}.nm{grid-column:1/-1}.nm small{display:inline;margin-left:8px}
+  .trk::before{top:0;bottom:0}
+  .drow{grid-template-columns:minmax(0,1fr) 2.6em}.drow .nm{grid-column:1/-1}.axl>div:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Cheryl Wu</a><ul class="navl"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#cv">CV</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../blog/index.html">Blog</a></li><li><a href="../photography.html">Photography</a></li></ul></div></nav>
-<header class="band">
+<header>
   <div class="wrap">
     <h1>How big are China’s AI startups?</h1>
-    <p class="lede">Guess how DeepSeek, Z.ai and Moonshot AI compare with OpenAI and Anthropic.</p>
-    <p class="score">Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
-    <p class="score" id="rec" hidden>We record your guesses anonymously.</p>
-    <p class="by">By Zilan Qian and Cheryl Wu</p>
-    <ol class="steps" id="steps"><li>Headcount</li><li>Compute</li><li>Pay</li><li>Revenue</li><li>Funding</li></ol>
+    <p class="lede">Guess how DeepSeek, Z.ai and Moonshot&nbsp;AI compare with OpenAI and Anthropic.</p>
+    <p class="small">Scoring: 100 points for an exact guess, falling to 0 for a guess 10 times too high or too low.</p>
+    <p class="small" id="rec" hidden>We record your guesses anonymously.</p>
+    <p class="small">By Zilan Qian and Cheryl Wu</p>
   </div>
 </header>
 
-<main class="band">
+<main>
   <div class="wrap" id="stage">
-    <div>
-      <p class="kick" id="kick">Question 1 of 5</p>
-      <h2 id="qt">How many employees does DeepSeek have?</h2>
-      <p class="spec" id="sp">All staff, not only researchers</p>
-      <p class="cap" id="cap">Employees</p>
-      <div class="chart pre" id="chart"></div>
-      <div class="dsrc" id="dsrc"></div>
-    </div>
+    <h2 id="qt">How many employees does DeepSeek have?</h2>
+    <p class="small spec" id="sp">Question 1 of 5 · All staff, not only researchers</p>
+    <div class="chart pre" id="chart"></div>
+    <p class="small cap" id="cap">Employees.</p>
     <div class="panel" id="panel" aria-live="polite"></div>
   </div>
 </main>
 
-<footer><a href="mailto:cheryl.wu@yale.edu">Email</a><a href="https://x.com/cherylwoooo" target="_blank" rel="noopener">X</a><a href="https://greatdivergence.com" target="_blank" rel="noopener">Substack</a></footer>
+<footer>
+  <a href="mailto:cheryl.wu@yale.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+  <a href="https://x.com/cherylwoooo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
+  <a href="https://greatdivergence.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.56-5.26L20.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>Substack</a>
+</footer>
 
 
 <script>
@@ -164,7 +157,7 @@ const Q=[
    eq:'Same as Anthropic.',
    ans:'~400',line:'Anthropic’s is about 13× that.',
    note:'DeepSeek’s figure is our rough estimate, not a reported count, based on the 317 or more people named on its April 2026 V4 technical report and about 150 job openings in September. Anthropic’s figure is “approximately 5,300 employees worldwide” on 30 September 2026, from its IPO prospectus; its headcount rose about 170% in the year before. DeepSeek has reportedly aimed for about 1,000 staff by the end of 2026.',
-   ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['DeepSeek','Our estimate from V4 authors (<a href="https://news.caijingmobile.com/article/detail/568316" target="_blank" rel="noopener">Caijing</a>) and job ads (<a href="https://finance.sina.com.cn/jjxw/2026-09-08/doc-inirauia9588868.shtml" target="_blank" rel="noopener">Sina</a>)']]},
+   ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> (SEC filing, Nov 2026)'],['DeepSeek','our estimate from V4 authors (<a href="https://news.caijingmobile.com/article/detail/568316" target="_blank" rel="noopener">Caijing</a>) and job ads (<a href="https://finance.sina.com.cn/jjxw/2026-09-08/doc-inirauia9588868.shtml" target="_blank" rel="noopener">Sina</a>)']]},
 
   {t:'Compute',k:'r',f:'b300',cap:'Compute, in Nvidia B300-chip equivalents',ad:50,
    h:'OpenAI has how many times DeepSeek’s compute?',sp:'Projected compute access at end-2026, Center for Technology & Statecraft',
@@ -174,7 +167,7 @@ const Q=[
    eq:'Same compute as OpenAI.',
    ans:'~50×',line:'1.8M vs. 35k B300 equivalents.',
    note:'A B300 equivalent counts compute as the number of Nvidia B300 chips that would provide it. The study’s 80% intervals are 1.4M–2.4M for OpenAI and 20k–64k for DeepSeek. This pair is far wider than average: comparing the five leading AI teams in each country, the study puts the US lead at about 10 times.',
-   ds:[['OpenAI','<a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">Center for Technology &amp; Statecraft</a> (Dec 2026), Table D1'],['DeepSeek','Same study, Table C1']]},
+   ds:[['OpenAI','<a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener">Center for Technology &amp; Statecraft</a> (Dec 2026), Table D1'],['DeepSeek','same study, Table C1']]},
 
   {t:'Pay',k:'v',f:'usd',u:'a year',cap:'Staff cost per employee, per year',
    h:'How much does Z.ai spend per employee a year?',sp:'Salary, benefits and stock pay, as a cost to the company',
@@ -245,25 +238,18 @@ const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}
 const bar=(c,w)=>{const b=document.querySelector(`.bar.${c}`);if(b)b.style.width=w+'%'};
 const val=(c,t)=>{document.querySelector(`.row.${c} .val`).textContent=t};
 
-function steps(){
-  [...$('steps').children].forEach((li,j)=>{li.className=j<i?'done':j===i?'on':''});
-}
-
 function show(){
   const q=Q[i],[lo,hi]=range(q);
-  steps();
-  $('kick').textContent=`${q.t} · ${i+1} of ${Q.length}`;
   $('qt').textContent=q.h;
-  $('sp').textContent=q.sp;
-  $('dsrc').innerHTML='';
-  $('cap').textContent=q.cap;
+  $('sp').textContent=`Question ${i+1} of ${Q.length} · ${q.sp}`;
+  $('cap').textContent=q.cap+'.';
   const c=$('chart');
   c.className='chart pre';
   c.innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','');
-  $('panel').innerHTML=`<p class="lab" id="glab">Your guess</p><p class="big" id="out"></p><p class="sub" id="rel"></p>
-    <input type="range" id="guess" min="0" max="${N}" step="1" aria-labelledby="glab">
+  $('panel').innerHTML=`<p>Your guess: <b id="out"></b>. <span id="rel"></span></p>
+    <input type="range" id="guess" min="0" max="${N}" step="1" aria-label="Your guess">
     <div class="sc" aria-hidden="true">${scale(q,lo,hi)}</div>
-    <button id="lock">Lock in my guess</button>`;
+    <button class="go" id="lock">Lock in my guess</button>`;
   x=q.k==='r'?1:q.us.v;
   const s=$('guess');
   s.value=Math.round(N*Math.log(x/lo)/Math.log(hi/lo));
@@ -277,7 +263,7 @@ function upd(){
   const q=Q[i],r=ratio(q,x),S=Math.max(1,1/r);
   bar('us',100/S);
   bar('gs',100/(r*S));
-  $('out').innerHTML=q.k==='r'?X(x):F[q.f].s(x)+` <span class="u">${q.u}</span>`;
+  $('out').textContent=q.k==='r'?X(x):F[q.f].s(x)+' '+q.u;
   $('rel').textContent=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
   val('gs',q.k==='v'?F[q.f].s(x):sig(r)===1?'Equal':r>1?'1/'+sig(r):X(1/r));
   $('guess').setAttribute('aria-valuetext',$('out').textContent);
@@ -290,24 +276,25 @@ function reveal(){
   res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
   $('chart').className='chart';
-  $('dsrc').innerHTML='<p class="lab">Where the data come from</p>'+q.ds.map(([f,h])=>`<p><b>${f}</b> · ${h}</p>`).join('');
+  // Sources go in the caption under the chart once the answer is shown.
+  $('cap').innerHTML=q.cap+'. Sources: '+q.ds.map(([f,h])=>`${f}, ${h}`).join('. ')+'.';
   bar('us',100/S);bar('gs',100/(rg*S));
   val('us',q.us.l);val('cn',q.cn.l);
   val('gs',q.k==='v'?F[q.f].s(x):'≈'+F[q.f].s(q.us.v/rg));
   const w=100/(ra*S);
   const cb=document.querySelector('.bar.cn'),grow=()=>{cb.style.width=w+'%'};
   reduce?grow():requestAnimationFrame(()=>requestAnimationFrame(grow));
-  $('panel').innerHTML=`<p class="lab">Answer</p><p class="big">${q.ans}</p><p class="sub">${q.line}</p>
-    <p class="verdict"><span>${verdict}</span><span class="pts">+${pts} pts</span></p>
-    <details class="more"><summary>Notes</summary><p class="note">${q.note}</p></details>
-    <button id="next">${i<Q.length-1?'Next question':'See your results'}</button>`;
+  $('panel').innerHTML=`<p><b>Answer: ${q.ans}.</b> ${q.line}</p>
+    <p>${verdict}. You get ${pts} of 100 points.</p>
+    <details class="more"><summary>Notes</summary><p class="small">${q.note}</p></details>
+    <button class="go" id="next">${i<Q.length-1?'Next question':'See your results'}</button>`;
   $('next').onclick=()=>{i++;i<Q.length?show():results();top()};
   $('next').focus({preventScroll:true});
-  if(matchMedia('(max-width:860px)').matches)$('cap').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  // If the chart has scrolled off the top (phones), bring the question and chart back into view.
+  if($('chart').getBoundingClientRect().top<0)$('qt').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 
 function results(){
-  steps();
   const tot=res.reduce((a,o)=>a+o.pts,0);
   const b=Math.exp(res.reduce((a,o)=>a+Math.log(o.rg/o.ra),0)/res.length);
   const bias=b<0.8?`On average, your guessed gaps were about ${X(1/b)} too small.`
@@ -317,30 +304,28 @@ function results(){
   const AL=res.some(o=>o.rg<1)?0.3:1,AH=1000;
   const L=Math.log(AL),H=Math.log(AH),pos=r=>(Math.log(Math.min(AH,Math.max(AL,r)))-L)/(H-L)*100;
   const T=[1,3,10,30,100,300,1000];
-  // Share text (Cheryl's wording): percentage score and the link; no answers given away.
+  // Share text: Cheryl's wording (2026-12-21), with her "xxx" filled in by the percentage score, then the link.
   const pct=Math.round(100*tot/(res.length*100));
-  const msg=`Here’s a game on Chinese RSI. I scored ${pct}%\n${location.origin+location.pathname}`;
+  const msg=`Here is a game on 'How big are China’s AI startups?'\n\nI scored ${pct}%. You should try it out!\n${location.origin+location.pathname}`;
   const xurl='https://x.com/intent/tweet?text='+encodeURIComponent(msg);
   const ticks=T.map(t=>`<i class="tick${t===1?' par':''}" style="left:${pos(t)}%"></i>`).join('');
-  $('stage').innerHTML=`<div class="res">
-    <p class="kick">Results</p>
-    <h2>You scored ${tot}/${res.length*100} (${pct}%)</h2>
-    <p class="sub">${bias}</p>
-    <p class="cap">How many times larger the US figure is (log scale):<span class="k a"></span>answer<span class="k g"></span>your guess</p>
+  $('stage').innerHTML=`<h2>You scored ${tot}/${res.length*100} (${pct}%)</h2>
+    <p class="spec">${bias}</p>
     <div class="dots">${res.map(o=>`<div class="drow"><div class="nm">${o.t}<small>You ${X(o.rg)} · answer ${X(o.ad)}</small></div>
       <div class="axis">${ticks}<i class="seg" style="left:${Math.min(pos(o.rg),pos(o.ra))}%;width:${Math.abs(pos(o.rg)-pos(o.ra))}%"></i><i class="m a" style="left:${pos(o.ra)}%"></i><i class="m g" style="left:${pos(o.rg)}%"></i></div>
       <div class="pt">${o.pts}</div></div>`).join('')}
-      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
+      <div class="drow axl"><div></div><div class="axis">${T.map(t=>`<span${String(t)[0]==='3'?' class="o"':''} style="left:${pos(t)}%">${t===1?'Equal':t.toLocaleString('en-US')+'×'}</span>`).join('')}</div><div></div></div>
     </div>
-    ${FORM.action?`<div class="who"><p class="lab" id="wlab">Optional and anonymous: where do you work?</p>
+    <p class="small cap">How many times larger the US figure is, on a log scale, with points out of 100 on the right.<span class="lg"><span class="k a"></span>Answer</span><span class="lg"><span class="k g"></span>Your guess</span></p>
+    ${FORM.action?`<div class="who"><p class="small" id="wlab">Optional and anonymous: where do you work?</p>
       <div class="opts" role="group" aria-labelledby="wlab">${SECTORS.map(s=>`<button class="opt" aria-pressed="false">${s}</button>`).join('')}</div>
-      <p class="thx" id="thx" aria-live="polite"></p></div>`:''}
-    <div class="acts"><a class="btn" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="ghost" id="copy">Copy result</button><button class="ghost" id="again">Play again</button></div></div>`;
+      <p class="small thx" id="thx" aria-live="polite"></p></div>`:''}
+    <div class="acts"><a class="btn" id="tw" href="${xurl}" target="_blank" rel="noopener">Share on X</a><button class="txt" id="copy">Copy result</button><button class="txt" id="again">Play again</button></div>`;
   $('again').onclick=()=>{i=0;res=[];$('stage').innerHTML=TPL;show();top()};
   $('copy').onclick=()=>copy(msg);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
-    sector=b.textContent;send(tot);$('thx').textContent='Thanks!';
+    sector=b.textContent;send(tot);$('thx').textContent='Thanks.';
   });
   play++;sector='';send(tot);
   $('tw').focus({preventScroll:true});
