@@ -246,7 +246,7 @@ function show(){
   const c=$('chart');
   c.className='chart pre';
   c.innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','');
-  $('panel').innerHTML=`<p id="say"></p><button class="go" id="lock">Lock in my guess</button>`;
+  $('panel').innerHTML=`<p id="say"></p><button class="go" id="lock">Submit</button>`;
   x=q.k==='r'?1:q.us.v;
   moved=false;
   $('guess').setAttribute('aria-valuemax',q.k==='r'?100:Math.round(100*hi/q.us.v));
