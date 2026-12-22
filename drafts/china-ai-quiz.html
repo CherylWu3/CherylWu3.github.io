@@ -56,7 +56,11 @@ main{padding:40px 0 80px}
 .bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .bar.us{background:var(--us)}
 .bar.cn{background:var(--cn);min-width:0}
-.bar.gs{border:2px dashed var(--ink);background:transparent;transition-duration:.12s}
+.bar.gs{border:2px dashed var(--ink);background:transparent}
+/* While guessing, the dashed bar is the control: .drag is its touch area, ::after its handle. */
+.pre .bar{transition:none}
+.pre .bar.gs::after{content:"";position:absolute;top:-6px;bottom:-6px;right:-10px;width:8px;background:var(--ink)}
+.drag{position:absolute;inset:-8px -16px;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .q{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gray)}
 .chart:not(.pre) .q{display:none}
 .chart:not(.pre) .bar.cn{min-width:3px}
@@ -66,13 +70,9 @@ main{padding:40px 0 80px}
 .cap,.panel>p,.more .small{max-width:40em}
 .panel{margin-top:24px}
 .panel>p+p{margin-top:8px}
-input[type=range]{display:block;width:100%;height:44px;margin:8px 0 0;accent-color:var(--navy);cursor:pointer}
-.sc{position:relative;height:32px;margin:0 8px}
-.sc i{position:absolute;top:0;width:1px;height:7px;background:var(--gray);font-style:normal}
-.sc span{position:absolute;top:6px;left:0;transform:translateX(-50%);font-size:.9rem;line-height:1.5;color:var(--gray);white-space:nowrap}
 button,a.btn{display:inline-flex;align-items:center;font:600 .9rem/1.5 var(--sans);min-height:44px;padding:8px 24px;border:0;border-radius:4px;background:var(--navy);color:var(--white);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s}
 button:hover,a.btn:hover{background:var(--ink);color:var(--white)}
-button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.drag:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .go{margin-top:24px}
 button.txt{background:none;color:var(--navy);padding:8px 0}
 button.txt:hover{background:none;color:var(--ink)}
@@ -95,8 +95,8 @@ button.txt:hover{background:none;color:var(--ink)}
 .axl .axis{border:0;height:24px}
 .axl span{position:absolute;transform:translateX(-50%);font-size:.9rem;line-height:1.5;color:var(--gray);white-space:nowrap}
 /* End labels sit inside the axis so they are not cut off on phones. */
-.sc i:first-child span,.axl span:first-child{transform:none}
-.sc i:last-child span,.axl span:last-child{transform:translateX(-100%)}
+.axl span:first-child{transform:none}
+.axl span:last-child{transform:translateX(-100%)}
 .who{margin-top:24px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 button.opt{background:none;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);padding:8px 16px;min-height:40px}
@@ -200,7 +200,6 @@ const Q=[
    ds:[['Anthropic','<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener">IPO prospectus</a> and <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm" target="_blank" rel="noopener">Form 8-K</a> (SEC filings, Nov 2026)'],['Z.ai','Hong Kong filings: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf" target="_blank" rel="noopener">prospectus</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf" target="_blank" rel="noopener">IPO</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900035.pdf" target="_blank" rel="noopener">July</a> and <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0913/2026091300025.pdf" target="_blank" rel="noopener">Sep</a> share sales']]}
 ];
 
-const N=300;
 const $=id=>document.getElementById(id);
 const sig=x=>+x.toPrecision(2);
 const X=r=>sig(r)+'×';
@@ -211,17 +210,18 @@ const F={
        l:v=>{v=sig(v);return v>=1e9?'$'+sig(v/1e9)+' billion':v>=1e6?'$'+sig(v/1e6)+' million':'$'+v.toLocaleString('en-US')}},
   b300:{s:v=>{v=sig(v);return v>=1e6?sig(v/1e6)+'M':v>=1e3?sig(v/1e3)+'k':num(v)}}
 };
-// Slider spans three powers of ten: 1× to 1,000× for ratio questions; for value questions, up to the next power of ten above the US figure.
+// Guesses span three powers of ten: 1× to 1,000× for ratio questions; for value questions, up to the next power of ten above the US figure.
 const range=q=>{if(q.k==='r')return[1,1000];const hi=Math.pow(10,Math.ceil(Math.log10(q.us.v)));return[hi/1000,hi]};
 const ratio=(q,x)=>q.k==='r'?x:q.us.v/x;
-const tl=(q,v)=>q.k==='r'?v.toLocaleString('en-US')+'×':F[q.f].s(v);
-const scale=(q,lo,hi)=>[1,10,100,1000].map(m=>{const t=lo*m,p=100*Math.log(m)/Math.log(hi/lo);return`<i style="left:${p}%"><span>${tl(q,t)}</span></i>`}).join('');
+// Length of the guess bar as a share of the US bar, and back again.
+const share=(q,x)=>1/ratio(q,x);
+const fromShare=(q,s)=>q.k==='r'?1/s:q.us.v*s;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TPL=$('stage').innerHTML;
-let i=0,x=1,res=[];
+let i=0,x=1,moved=false,res=[];
 
 // Anonymous results go to a Google Form whose responses fill a Sheet. Nothing is sent while action is empty.
-// entries, in the form's question order: play ID, score, the five guesses (as entered on the slider), where they work.
+// entries, in the form's question order: play ID, score, the five guesses (as set on the bar), where they work.
 const FORM={action:'',entries:[]};
 const SECTORS=['Government','Think tank','University','AI company','None of these'];
 const SID=Math.random().toString(36).slice(2,10);
@@ -234,7 +234,7 @@ function send(tot){
   fetch(FORM.action,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(()=>{});
 }
 
-const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}</small>`:''}</div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}</div><div class="val">${v}</div></div>`;
+const row=(c,n,s,v)=>`<div class="row ${c}"><div class="nm">${n}${s?`<small>${s}</small>`:''}</div><div class="trk"><div class="bar ${c}"></div>${c==='cn'?'<span class="q">?</span>':''}${c==='gs'?'<div class="drag" id="guess" role="slider" tabindex="0" aria-label="Your guess" aria-valuemin="0"></div>':''}</div><div class="val">${v}</div></div>`;
 const bar=(c,w)=>{const b=document.querySelector(`.bar.${c}`);if(b)b.style.width=w+'%'};
 const val=(c,t)=>{document.querySelector(`.row.${c} .val`).textContent=t};
 
@@ -246,27 +246,64 @@ function show(){
   const c=$('chart');
   c.className='chart pre';
   c.innerHTML=row('us',q.us.n,q.us.s,q.k==='v'?q.us.l:'')+row('cn',q.cn.n,q.cn.s,'?')+row('gs','Your guess','','');
-  $('panel').innerHTML=`<p>Your guess: <b id="out"></b>. <span id="rel"></span></p>
-    <input type="range" id="guess" min="0" max="${N}" step="1" aria-label="Your guess">
-    <div class="sc" aria-hidden="true">${scale(q,lo,hi)}</div>
-    <button class="go" id="lock">Lock in my guess</button>`;
+  $('panel').innerHTML=`<p id="say"></p><button class="go" id="lock">Lock in my guess</button>`;
   x=q.k==='r'?1:q.us.v;
-  const s=$('guess');
-  s.value=Math.round(N*Math.log(x/lo)/Math.log(hi/lo));
-  s.oninput=()=>{x=sig(lo*Math.pow(hi/lo,s.value/N));upd()};
-  s.onkeydown=e=>{if(e.key==='Enter')reveal()};
+  moved=false;
+  $('guess').setAttribute('aria-valuemax',q.k==='r'?100:Math.round(100*hi/q.us.v));
+  drag();
   $('lock').onclick=reveal;
   upd();
+}
+
+function guess(v){
+  const [lo,hi]=range(Q[i]);
+  x=sig(Math.min(hi,Math.max(lo,v)));
+  moved=true;
+  upd();
+}
+
+// Dragging sets the bar's length directly. A grab near the end moves it from where it is; a press elsewhere jumps there.
+// Past the right edge a value guess keeps growing and the US bar shrinks to fit.
+function drag(){
+  const d=$('guess'),t=d.parentNode;
+  let off=null,was;
+  const go=e=>{const b=t.getBoundingClientRect();guess(fromShare(Q[i],Math.max(1e-9,(e.clientX-b.left+off)/b.width)))};
+  d.onpointerdown=e=>{
+    if(e.button)return;
+    const b=t.getBoundingClientRect(),s=share(Q[i],x),p=e.clientX-b.left;
+    off=Math.abs(p-Math.min(1,s)*b.width)<=24?s*b.width-p:0;
+    was=[x,moved];
+    d.setPointerCapture(e.pointerId);
+    if(e.pointerType==='mouse')go(e);
+  };
+  d.onpointermove=e=>{if(off!==null)go(e)};
+  d.onpointerup=e=>{if(off!==null){go(e);off=null}};
+  // On phones a vertical swipe that starts on the bar scrolls the page, so put the guess back.
+  d.onpointercancel=()=>{if(off!==null){off=null;[x,moved]=was;upd()}};
+  d.onkeydown=e=>{
+    const q=Q[i],[lo,hi]=range(q),r=q.k==='r';
+    if(e.key==='Enter')return reveal();
+    if(e.key==='Home'||e.key==='End'){e.preventDefault();return guess((e.key==='Home')===r?hi:lo)}
+    const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];
+    if(!n)return;
+    e.preventDefault();
+    // Each step is the next value that shows a different number.
+    const f=(n>0)===r?1/1.02:1.02;
+    let v=x;
+    for(let k=0;k<Math.abs(n);k++){let w=v;do w*=f;while(sig(w)===sig(v));v=sig(w)}
+    guess(v);
+  };
 }
 
 function upd(){
   const q=Q[i],r=ratio(q,x),S=Math.max(1,1/r);
   bar('us',100/S);
   bar('gs',100/(r*S));
-  $('out').textContent=q.k==='r'?X(x):F[q.f].s(x)+' '+q.u;
-  $('rel').textContent=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
+  const out=q.k==='r'?X(x):F[q.f].s(x)+' '+q.u,rel=Math.abs(Math.log(r))<0.04?q.eq:q.rel(r);
+  $('say').innerHTML=moved?`Your guess: <b>${out}</b>. ${rel}`:'Drag the dashed bar to make your guess.';
   val('gs',q.k==='v'?F[q.f].s(x):sig(r)===1?'Equal':r>1?'1/'+sig(r):X(1/r));
-  $('guess').setAttribute('aria-valuetext',$('out').textContent);
+  $('guess').setAttribute('aria-valuenow',sig(100/r));
+  $('guess').setAttribute('aria-valuetext',`${out}. ${rel}`);
 }
 
 function reveal(){
@@ -275,6 +312,7 @@ function reveal(){
   const verdict=f<1.25?'Spot on':`Your gap: ${X(f)} too ${rg<ra?'small':'large'}`;
   res.push({t:q.rt||q.t,rg,ra,ad:q.ad||ra,pts,g:x});
   const S=Math.max(1,1/rg);
+  $('guess').remove();
   $('chart').className='chart';
   // Sources go in the caption under the chart once the answer is shown.
   $('cap').innerHTML=q.cap+'. Sources: '+q.ds.map(([f,h])=>`${f}, ${h}`).join('. ')+'.';
